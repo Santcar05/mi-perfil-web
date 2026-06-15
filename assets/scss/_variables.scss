@@ -1,0 +1,71 @@
+// ─── Colors ──────────────────────────────────────────────────────────────────
+$color-bg:           #050508;
+$color-surface:      #0D0D1A;
+$color-surface-alt:  #111127;
+$color-primary:      #2563EB;
+$color-accent:       #60A5FA;
+$color-text:         #F8FAFC;
+$color-text-muted:   #94A3B8;
+$color-border:       rgba(96, 165, 250, 0.12);
+$color-glow:         rgba(37, 99, 235, 0.35);
+$color-error:        #EF4444;
+$color-success:      #22C55E;
+$color-warm:         #F97316;
+$color-warm-dim:     rgba(249, 115, 22, 0.12);
+
+// ─── Gradients ───────────────────────────────────────────────────────────────
+// $gradient-primary removed — replaced by solid colors + shimmer/glow animations
+$gradient-text:    linear-gradient(90deg, #{$color-text}, #{$color-accent});
+
+// ─── Typography ──────────────────────────────────────────────────────────────
+$font-display: 'Syne', sans-serif;
+$font-body:    'Inter', sans-serif;
+
+$text-xs:   0.75rem;
+$text-sm:   0.875rem;
+$text-base: 1rem;
+$text-lg:   1.125rem;
+$text-xl:   1.25rem;
+$text-2xl:  1.5rem;
+$text-3xl:  2rem;
+$text-4xl:  2.75rem;
+$text-5xl:  3.75rem;
+$text-6xl:  5rem;
+
+// ─── Spacing ─────────────────────────────────────────────────────────────────
+$space-1:  4px;
+$space-2:  8px;
+$space-3:  12px;
+$space-4:  16px;
+$space-5:  20px;
+$space-6:  24px;
+$space-8:  32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+$space-20: 80px;
+$space-24: 96px;
+$space-32: 128px;
+
+// ─── Border Radius ───────────────────────────────────────────────────────────
+$radius-sm:   6px;
+$radius-md:   12px;
+$radius-lg:   20px;
+$radius-full: 9999px;
+
+// ─── Easing ──────────────────────────────────────────────────────────────────
+$ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+$ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+// ─── Breakpoints ─────────────────────────────────────────────────────────────
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// ─── Z-index ─────────────────────────────────────────────────────────────────
+$z-base:    1;
+$z-above:   10;
+$z-navbar:  100;
+$z-overlay: 200;
+$z-cursor:  9999;

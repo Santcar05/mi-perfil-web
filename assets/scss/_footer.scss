@@ -1,0 +1,66 @@
+.footer {
+  padding: $space-10 0;
+  position: relative;
+
+  // Animated separator — solid neón line that draws from left to right
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: $color-accent;
+    box-shadow: 0 0 10px rgba($color-accent, 0.5), 0 0 3px rgba($color-accent, 0.8);
+    transition: width 700ms $ease-out;
+  }
+
+  &.footer--visible::before {
+    width: 100%;
+  }
+
+  &__inner {
+    @include container;
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $space-4;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 500ms $ease-out 300ms,
+                transform 500ms $ease-out 300ms;
+  }
+
+  &.footer--visible &__inner {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__copy {
+    font-size: $text-sm;
+    color: $color-text-muted;
+
+    a {
+      color: $color-accent;
+      transition: color 150ms ease;
+
+      &:hover {
+        color: $color-text;
+      }
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: $space-6;
+
+    a {
+      font-size: $text-sm;
+      color: $color-text-muted;
+      transition: color 150ms ease;
+
+      &:hover {
+        color: $color-text;
+      }
+    }
+  }
+}

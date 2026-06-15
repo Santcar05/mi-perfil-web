@@ -1,0 +1,52 @@
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin respond-to($bp) {
+  @if $bp == 'sm' {
+    @media (min-width: #{$bp-sm}) { @content; }
+  } @else if $bp == 'md' {
+    @media (min-width: #{$bp-md}) { @content; }
+  } @else if $bp == 'lg' {
+    @media (min-width: #{$bp-lg}) { @content; }
+  } @else if $bp == 'xl' {
+    @media (min-width: #{$bp-xl}) { @content; }
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(#{$space-6}, 5vw, #{$space-16});
+}
+
+@mixin gradient-text {
+  color: $color-text;
+  text-shadow: 0 2px 48px rgba($color-accent, 0.22);
+}
+
+@mixin card-surface {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+@mixin glow($color: $color-primary, $spread: 20px) {
+  box-shadow: 0 0 $spread rgba($color, 0.3);
+}
+
+@mixin glass {
+  background: rgba($color-surface, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid $color-border;
+}

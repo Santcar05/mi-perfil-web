@@ -1,0 +1,179 @@
+.experience {
+  padding: $space-32 0;
+  position: relative;
+
+  &__inner {
+    @include container;
+  }
+
+  &__header {
+    margin-bottom: $space-12;
+
+    .section-title {
+      text-wrap: balance;
+    }
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    // Vertical connecting line — desktop only
+    @include respond-to('md') {
+      padding-left: $space-10;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 12px;
+        bottom: 12px;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba($color-warm, 0.25) 10%,
+          rgba($color-warm, 0.25) 90%,
+          transparent 100%
+        );
+      }
+    }
+  }
+}
+
+// ── Experience item ───────────────────────────────────────────────────────────
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  padding: $space-8 0;
+  border-bottom: 1px solid rgba($color-accent, 0.07);
+  position: relative;
+
+  &:first-child {
+    border-top: 1px solid rgba($color-accent, 0.07);
+  }
+
+  @include respond-to('md') {
+    grid-template-columns: 160px 1fr;
+    gap: $space-8;
+
+    // Desktop: slide in from left instead of fade-up
+    &.is-visible {
+      animation: slide-in-left 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+
+  // Timeline dot — desktop only, aligned to the left border line
+  &::before {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $color-warm;
+    box-shadow: 0 0 10px rgba($color-warm, 0.55);
+    opacity: 0;
+    transition: opacity 350ms ease 200ms;
+
+    @include respond-to('md') {
+      left: -($space-10 + 3px); // center on the 1px border line
+      top: $space-8 + 8px;
+    }
+  }
+
+  &.is-visible::before {
+    opacity: 1;
+  }
+}
+
+// Stagger delay between experience items
+@for $i from 1 through 4 {
+  .exp-item:nth-child(#{$i}) {
+    @include respond-to('md') {
+      &.is-visible {
+        animation-delay: #{($i - 1) * 80}ms;
+      }
+    }
+  }
+}
+
+.exp-item__meta {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding-top: 2px;
+
+  @media (max-width: #{$bp-md - 1px}) {
+    flex-direction: row;
+    align-items: center;
+    gap: $space-3;
+  }
+}
+
+.exp-item__period {
+  font-family: $font-body;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: $color-warm;
+}
+
+.exp-item__type {
+  font-family: $font-body;
+  font-size: $text-xs;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.exp-item__content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.exp-item__role {
+  font-family: $font-display;
+  font-size: clamp(#{$text-lg}, 2.5vw, #{$text-xl});
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.exp-item__company {
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-accent;
+  margin: 0 0 $space-1;
+}
+
+.exp-item__desc {
+  font-size: $text-base;
+  line-height: 1.65;
+  color: $color-text-muted;
+  margin: 0 0 $space-3;
+  max-width: 65ch;
+}
+
+.exp-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  .skill-tag {
+    font-size: $text-xs;
+    padding: 4px $space-3;
+    // Ensure tags in exp-item are immediately visible (not staggered)
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

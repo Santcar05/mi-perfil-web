@@ -1,0 +1,74 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-6;
+  border-radius: $radius-full;
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  text-decoration: none;
+  transition: transform 160ms $ease-out,
+              box-shadow 200ms $ease-out,
+              background-color 160ms ease,
+              border-color 160ms ease;
+
+  // Physical press feedback — Emil: scale(0.97), 100ms on active
+  &:active {
+    transform: scale(0.97) !important;
+    transition-duration: 100ms !important;
+  }
+
+  &--primary {
+    background: $color-primary;
+    color: #fff;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+      transform: translateX(-100%);
+      pointer-events: none;
+      transition: none;
+    }
+
+    // Gate hover to pointer devices only — Emil principle
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        box-shadow: 0 4px 20px rgba($color-primary, 0.45),
+                    0 1px 4px rgba(0, 0, 0, 0.2);
+        transform: translateY(-2px) scale(1.02);
+
+        &::before {
+          transform: translateX(100%);
+          transition: transform 550ms $ease-out;
+        }
+      }
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-text;
+    border: 1px solid $color-border;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: rgba($color-primary, 0.45);
+        background: rgba($color-primary, 0.06);
+        transform: translateY(-2px) scale(1.02);
+      }
+    }
+  }
+
+  &--sm {
+    padding: #{$space-2} #{$space-4};
+    font-size: $text-xs;
+  }
+}

@@ -1,0 +1,132 @@
+.about {
+  padding: $space-32 0;
+
+  &__inner {
+    @include container;
+  }
+
+  // ── Editorial headline ────────────────────────────────────────────────────────
+  &__headline-wrap {
+    margin-bottom: $space-12;
+  }
+
+  &__headline {
+    font-family: $font-display;
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    color: $color-text;
+    text-wrap: balance;
+  }
+
+  // ── Body: aside + content ────────────────────────────────────────────────────
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $space-10;
+    border-top: 1px solid $color-border;
+    padding-top: $space-12;
+
+    @include respond-to('md') {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: $space-16;
+      align-items: start;
+    }
+  }
+
+  // ── Aside: circular photo + vertical tags ─────────────────────────────────────
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+
+    @include respond-to('md') {
+      align-items: flex-start;
+    }
+  }
+
+  &__image {
+    width: 160px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid $color-border;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 250ms ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: rgba($color-accent, 0.4);
+      }
+    }
+  }
+
+  &__badge {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $color-text-muted;
+    margin-top: $space-3;
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: $color-success;
+      flex-shrink: 0;
+      animation: pulse-status 2s ease-in-out infinite;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__tag {
+    display: inline-block;
+    padding: $space-1 $space-3;
+    border-radius: $radius-full;
+    background: rgba($color-primary, 0.08);
+    border: 1px solid rgba($color-primary, 0.15);
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $color-accent;
+    transition: background-color 150ms ease, border-color 150ms ease;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: rgba($color-primary, 0.16);
+        border-color: rgba($color-primary, 0.3);
+      }
+    }
+  }
+
+  // ── Main content: bio + CTA ───────────────────────────────────────────────────
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__description {
+    font-size: $text-lg;
+    line-height: 1.7;
+    color: $color-text-muted;
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+}

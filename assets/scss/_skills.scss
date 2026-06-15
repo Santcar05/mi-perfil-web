@@ -1,0 +1,189 @@
+// ── Skills section ────────────────────────────────────────────────────────────
+
+.skills {
+  padding: $space-32 0;
+  background: $color-bg;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba($color-accent, 0.06);
+  }
+
+  &__inner {
+    @include container;
+  }
+
+  &__header {
+    margin-bottom: $space-16;
+
+    .section-label {
+      color: $color-warm;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      text-wrap: balance;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        height: 2px;
+        width: 0;
+        background: $color-warm;
+        box-shadow: 0 0 8px rgba($color-warm, 0.5);
+        border-radius: $radius-full;
+        transition: width 600ms $ease-out 200ms;
+      }
+
+      &.is-visible::after {
+        width: 40px;
+      }
+    }
+  }
+}
+
+// ── Column grid ───────────────────────────────────────────────────────────────
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-1;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ── Individual column ─────────────────────────────────────────────────────────
+
+.skills__col {
+  padding: $space-6 $space-6 $space-8;
+  border-left: 1px solid rgba($color-accent, 0.07);
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 550ms $spring,
+    transform 550ms $spring,
+    border-color 200ms ease;
+  transition-delay: calc(var(--col-i) * 70ms);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-left-color: rgba($color-accent, 0.5);
+
+      .skills__num {
+        color: rgba($color-accent, 0.28);
+      }
+
+      .skills__list-item {
+        color: rgba($color-text-muted, 0.25);
+      }
+
+      .skills__list-item:hover {
+        color: $color-warm;
+      }
+    }
+  }
+}
+
+.skills__grid.is-visible .skills__col {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+// ── Number anchor ─────────────────────────────────────────────────────────────
+
+.skills__num {
+  display: block;
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba($color-accent, 0.09);
+  margin-bottom: $space-4;
+  transition: color 200ms ease;
+  user-select: none;
+}
+
+// ── Category label ────────────────────────────────────────────────────────────
+
+.skills__cat {
+  font-family: $font-body;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-warm;
+  margin-bottom: $space-5;
+  line-height: 1;
+}
+
+// ── Skills list ───────────────────────────────────────────────────────────────
+
+.skills__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.skills__list-item {
+  font-family: $font-body;
+  font-size: $text-base;
+  line-height: 1.4;
+  color: $color-text-muted;
+  transition: color 120ms ease;
+  cursor: default;
+
+  &.is-core {
+    color: $color-text;
+    font-weight: 500;
+  }
+}
+
+// ── .skill-tag — preservado para #experience section ─────────────────────────
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px $space-4;
+  border-radius: $radius-full;
+  background: rgba($color-surface-alt, 0.9);
+  border: 1px solid rgba($color-accent, 0.12);
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text;
+  cursor: default;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition:
+    background-color 150ms $ease-out,
+    border-color     150ms $ease-out,
+    color            150ms $ease-out,
+    box-shadow       150ms $ease-out;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: rgba($color-primary, 0.13);
+      border-color: rgba($color-primary, 0.3);
+      color: $color-accent;
+      box-shadow: 0 2px 12px rgba($color-primary, 0.1);
+    }
+  }
+}

@@ -1,0 +1,299 @@
+// ─── Contact CTA header ───────────────────────────────────────────────────────
+.contact__cta {
+  margin-bottom: $space-16;
+}
+
+.contact__big-question {
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  color: $color-text;
+  margin-bottom: $space-6;
+  text-wrap: balance;
+}
+
+.contact__email-link {
+  display: inline-block;
+  font-family: $font-display;
+  font-size: clamp($text-lg, 2.5vw, $text-2xl);
+  font-weight: 600;
+  color: $color-accent;
+  text-decoration: none;
+  border-bottom: 1px solid rgba($color-accent, 0.28);
+  padding-bottom: 3px;
+  transition: color 150ms ease, border-bottom-color 150ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $color-warm;
+      border-bottom-color: rgba($color-warm, 0.4);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+// ─── Contact section ──────────────────────────────────────────────────────────
+
+.contact {
+  padding: $space-32 0;
+  background: $color-surface;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba($color-accent, 0.08);
+  }
+
+  &__inner {
+    @include container;
+  }
+
+  &__header {
+    margin-bottom: $space-16;
+
+    .section-title {
+      text-wrap: balance;
+    }
+
+    .contact__subtitle {
+      font-size: $text-lg;
+      color: $color-text-muted;
+      max-width: 500px;
+      margin-top: $space-4;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    gap: $space-16;
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1.6fr;
+      align-items: start;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+  }
+
+  &__info-text {
+    font-size: $text-base;
+    line-height: 1.7;
+    color: $color-text-muted;
+  }
+
+  &__socials {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    padding: $space-4;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    color: $color-text-muted;
+    transition: border-color 150ms ease,
+                background-color 150ms ease,
+                color 150ms ease;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: rgba($color-warm, 0.35);
+        background: rgba($color-warm, 0.04);
+        color: $color-text;
+
+        .social-icon {
+          background: rgba($color-warm, 0.12);
+          color: $color-warm;
+        }
+      }
+    }
+
+    .social-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: $radius-md;
+      background: rgba($color-primary, 0.09);
+      @include flex-center;
+      flex-shrink: 0;
+      color: $color-accent;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .social-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+
+      strong {
+        font-size: $text-sm;
+        font-weight: 600;
+        color: $color-text;
+      }
+
+      span {
+        font-size: $text-xs;
+        color: $color-text-muted;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    label {
+      font-size: $text-sm;
+      font-weight: 500;
+      color: $color-text;
+      transition: color 150ms ease;
+    }
+
+    input,
+    textarea {
+      background: $color-bg;
+      border: 1px solid $color-border;
+      border-radius: $radius-md;
+      padding: $space-3 $space-4;
+      color: $color-text;
+      font-size: $text-sm;
+      resize: vertical;
+      transition: border-color 200ms ease,
+                  box-shadow 200ms ease;
+
+      &::placeholder {
+        color: $color-text-muted;
+        opacity: 0.45;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px rgba($color-primary, 0.11),
+                    0 1px 4px rgba($color-primary, 0.08);
+      }
+
+      &.error {
+        border-color: $color-error;
+        box-shadow: 0 0 0 3px rgba($color-error, 0.09);
+      }
+    }
+
+    // Label turns accent on focus
+    &:focus-within label {
+      color: $color-accent;
+    }
+
+    textarea {
+      min-height: 140px;
+    }
+
+    .field-error {
+      font-size: $text-xs;
+      color: $color-error;
+      display: none;
+
+      &.visible {
+        display: block;
+      }
+    }
+  }
+
+  &__form-footer {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    flex-wrap: wrap;
+  }
+
+  &__form-status {
+    font-size: $text-sm;
+    display: none;
+
+    &.success {
+      display: block;
+      color: $color-success;
+    }
+
+    &.error {
+      display: block;
+      color: $color-error;
+    }
+  }
+}
+
+// ─── Submit button states ─────────────────────────────────────────────────────
+#submit-btn {
+  position: relative;
+  overflow: hidden;
+
+  &.btn--sending {
+    pointer-events: none;
+    opacity: 0.8;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      margin-top: -7px;
+      animation: spin 700ms linear infinite;
+    }
+  }
+
+  &.btn--success {
+    background: $color-success;
+    pointer-events: none;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// ─── Ripple effect ────────────────────────────────────────────────────────────
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(0);
+  animation: ripple-out 600ms $ease-out forwards;
+  pointer-events: none;
+}

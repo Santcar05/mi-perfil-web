@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.sass-cache/
+*.css.map
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+.idea/
+.vscode/

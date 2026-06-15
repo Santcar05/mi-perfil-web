@@ -1,0 +1,177 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  // Dot-grid texture with radial fade
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba($color-accent, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 80%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  // Blue glow + warm orb + bottom fade
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 65% 45% at 50% -5%, rgba($color-primary, 0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 32% 22% at 82% 78%, rgba($color-warm, 0.08) 0%, transparent 60%),
+      linear-gradient(to bottom, transparent 65%, $color-bg 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 2;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: $space-32;
+  }
+
+  // ── Topbar ──────────────────────────────────────────────────────────────────
+  &__topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-10;
+    opacity: 0;
+    animation: fade-up 550ms $spring 100ms forwards;
+  }
+
+  &__greeting {
+    font-size: $text-sm;
+    font-weight: 400;
+    font-style: italic;
+    color: $color-warm;
+    letter-spacing: 0;
+  }
+
+  &__available {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-sm;
+    color: $color-text-muted;
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: $color-success;
+      flex-shrink: 0;
+      animation: pulse-status 2s ease-in-out infinite;
+    }
+  }
+
+  // ── Name (editorial anchor) ──────────────────────────────────────────────────
+  &__name {
+    font-family: $font-display;
+    font-size: clamp(4.5rem, 16vw, 11rem);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    color: $color-text;
+    text-shadow: 0 2px 60px rgba($color-accent, 0.15);
+    margin-bottom: $space-8;
+    opacity: 0;
+    animation: fade-up 700ms $spring 240ms forwards;
+  }
+
+  // ── Divider with typed role + scroll indicator ───────────────────────────────
+  &__divider {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid $color-border;
+    padding: $space-6 0;
+    margin-bottom: $space-10;
+    opacity: 0;
+    animation: fade-up 600ms $spring 400ms forwards;
+  }
+
+  &__role-wrap {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: $text-lg;
+    font-weight: 500;
+    color: $color-accent;
+    min-height: 1.5em;
+  }
+
+  .typed-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: $color-accent;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+
+  // ── Scroll indicator ──────────────────────────────────────────────────────────
+  &__scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-xs;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    flex-shrink: 0;
+
+    .scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, rgba($color-accent, 0.6), transparent);
+      animation: float 2.2s ease-in-out infinite;
+    }
+  }
+
+  // ── Footer: subtitle + CTAs ──────────────────────────────────────────────────
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+    opacity: 0;
+    animation: fade-up 600ms $spring 540ms forwards;
+
+    @include respond-to('md') {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: $space-16;
+    }
+  }
+
+  &__subtitle {
+    font-size: $text-lg;
+    line-height: 1.65;
+    color: $color-text-muted;
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-3;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+
+    @include respond-to('md') {
+      justify-content: flex-end;
+    }
+  }
+}
