@@ -71,7 +71,6 @@
         }
       }
 
-      // Active section: warm orange underline — distinctive vs. the blue hover
       &.active {
         color: $color-text;
 
@@ -152,5 +151,46 @@
         color: $color-text;
       }
     }
+  }
+}
+
+// ── Language switcher button ──────────────────────────────────────────────────
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  border: 1px solid rgba($color-accent, 0.18);
+  border-radius: $radius-full;
+  background: transparent;
+  font-family: $font-body;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+  cursor: pointer;
+  transition: border-color 150ms ease,
+              color 150ms ease,
+              background-color 150ms ease;
+
+  &__sep {
+    opacity: 0.25;
+  }
+
+  [data-lang-active] {
+    color: $color-text;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: rgba($color-accent, 0.45);
+      background-color: rgba($color-accent, 0.05);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 3px;
   }
 }

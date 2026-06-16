@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "cta": "Trabajemos juntos",
+    "aria_logo": "Ir al inicio",
+    "aria_main": "Navegación principal",
+    "aria_hamburger": "Abrir menú de navegación",
+    "aria_mobile": "Menú de navegación"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "available": "Disponible para proyectos",
+    "roles": ["Desarrollador Full Stack", "Ingeniero de Prompts", "Dev Mobile & AI"],
+    "subtitle": "Ingeniero de Sistemas en formación en la Javeriana, impulsado por la innovación y la tecnología para resolver problemas reales. De LLMs en Henko AI a apps móviles con Flutter — construyo con análisis, creatividad y compromiso.",
+    "cta_projects": "Ver mis proyectos",
+    "cta_talk": "Hablemos",
+    "scroll": "Scroll",
+    "aria_section": "Presentación principal",
+    "aria_typed": "Rol profesional"
+  },
+  "about": {
+    "headline": "Innovación<br />que se vuelve<br />código real.",
+    "available_badge": "Disponible",
+    "tags": ["Full Stack", "Prompt Engineering", "AI / LLM", "Liderazgo técnico", "Design Thinking", "Inglés B2"],
+    "desc1": "Soy estudiante de Ingeniería de Sistemas en la Pontificia Universidad Javeriana y llevo años convirtiendo necesidades reales en sistemas que funcionan. En Henko AI diseñé e implementé prompts para LLMs que llegaron a chatbots conversacionales reales — aprendí de primera mano cómo traducir lo que un cliente necesita en algo que una IA entiende y ejecuta bien.",
+    "desc2": "Dentro de la Javeriana soy monitor en tres frentes: Programación Avanzada, el Semillero de Logística y Producción, e Innovación y Emprendimiento. Ese rol me enseñó a coordinar equipos, definir alcances de software y explicar lo complejo de forma simple. Disfruto colaborar en equipos multidisciplinarios y busco siempre innovar en cada paso — porque el mejor software no es el más sofisticado, es el que resuelve algo real.",
+    "cv_btn": "Descargar CV",
+    "aria_img": "Foto de Santiago Castro"
+  },
+  "experience": {
+    "title": "Donde he aportado",
+    "items": [
+      {
+        "period": "2024 — 2025",
+        "type": "Académico",
+        "role": "Monitor — Programación Avanzada y Estructuras de Datos",
+        "company": "Pontificia Universidad Javeriana",
+        "desc": "Acompañé a estudiantes en los cursos de Programación Avanzada y Estructuras de Datos: resolución de dudas, revisión de código y talleres prácticos en Java y C++. Aprendo más explicando que leyendo — ese rol me lo confirmó.",
+        "tags": ["Java", "POO", "C++", "Algoritmos"]
+      },
+      {
+        "period": "Enero 2025 — Junio 2026",
+        "type": "Investigación",
+        "role": "Semillero de Logística y Producción",
+        "company": "Pontificia Universidad Javeriana",
+        "desc": "Lideré el diseño y desarrollo de una app de planificación orientada a optimizar procesos logísticos dentro del semillero de investigación. Coordiné el equipo, definí el alcance del producto y llevé la idea desde una necesidad detectada hasta un prototipo funcional.",
+        "tags": ["Gestión de proyectos", "Flutter", "Scrum", "R"]
+      },
+      {
+        "period": "Julio 2025 — Octubre 2025",
+        "type": "Remoto · Empresa",
+        "role": "Ingeniero de Prompts",
+        "company": "Henko AI",
+        "desc": "Diseñé e implementé prompts para modelos de lenguaje (LLMs) orientados a chatbots conversacionales para distintos clientes. Me reuní directamente con cada cliente para levantar requerimientos sobre la personalidad y comportamiento del chatbot, y traduje esas necesidades en instrucciones claras y estructuradas para los modelos — entregando sistemas funcionales a negocios en etapa de adaptación digital.",
+        "tags": ["Prompt Engineering", "LLMs", "Python", "Claude Code"]
+      },
+      {
+        "period": "Enero 2026 — Junio 2026",
+        "type": "Académico",
+        "role": "Monitor — Innovación y Emprendimiento",
+        "company": "Pontificia Universidad Javeriana",
+        "desc": "Retroalimenté pitches de equipos de estudiantes con propuestas tecnológicas, aplicando marcos de Lean Startup y Design Thinking para ajustar su propuesta de valor y modelo de negocio. El foco siempre fue: ¿el problema es real y vale la pena resolverlo?",
+        "tags": ["Design Thinking", "Lean Startup", "Pitch Feedback"]
+      }
+    ]
+  },
+  "skills": {
+    "label": "Stack técnico",
+    "title": "Lo que traigo a la mesa",
+    "categories": ["Lenguajes", "Frontend", "Backend", "Bases de datos", "Mobile", "DevOps & Cloud", "AI & LLM", "Metodologías"]
+  },
+  "projects": {
+    "title": "Lo que he construido",
+    "items": [
+      {
+        "name": "LumaResort",
+        "desc": "Sistema integral de gestión hotelera en Java 21 con Spring Boot. Cubre reservas online, habitaciones, clientes y empleados desde un panel de administración con dos roles de usuario, API REST y persistencia con JPA.",
+        "learning": "Arquitectura por capas (controllers/services/repos), Spring Data JPA, gestión de roles, diseño de APIs RESTful production-ready.",
+        "aria": "Ver proyecto: LumaResort en GitHub"
+      },
+      {
+        "name": "SoundLink",
+        "desc": "Ecosistema musical inteligente para Android que conecta artistas mediante IA. Su algoritmo de matching predictivo analiza el ADN sonoro de cada usuario para crear colaboraciones significativas, con studio virtual y gestión de proyectos.",
+        "learning": "Desarrollo Android moderno con Jetpack Compose y MVVM, integración de IA en apps móviles, algoritmos de recomendación, arquitectura cliente-servidor.",
+        "aria": "Ver proyecto: SoundLink en GitHub"
+      },
+      {
+        "name": "Sistema de Préstamos Distribuido",
+        "desc": "Sistema distribuido de gestión de préstamos bibliotecarios con múltiples sedes independientes. Actores autónomos para renovaciones, devoluciones y préstamos sincronizados en tiempo real mediante mensajería asíncrona con ZeroMQ.",
+        "learning": "Patrones de mensajería asíncrona, coordinación entre nodos independientes, consistencia de datos en arquitecturas distribuidas multi-nodo.",
+        "aria": "Ver proyecto: Sistema de Préstamos Distribuido en GitHub"
+      },
+      {
+        "name": "CodeQuest",
+        "desc": "Plataforma educativa de programación, estilo Udemy, con ejecución de código en línea via JDoodle API. Gamificación con logros y badges, roadmaps de carrera, planes premium con Stripe y explicaciones de código generadas con IA.",
+        "learning": "Integración con APIs externas (Stripe, JDoodle), sistemas de gamificación, gestión de pagos y suscripciones premium, arquitectura multi-dominio de negocio.",
+        "aria": "Ver proyecto: CodeQuest en GitHub"
+      },
+      {
+        "name": "Sabor Mayor",
+        "desc": "Plataforma digital para restaurante de alta experiencia construida con 14 microservicios independientes. Digitaliza el ciclo completo: reservas, pedidos, KDS de cocina en tiempo real, fidelización y métricas. Cinco roles: cliente, mesero, cocinero, admin y super admin.",
+        "learning": "Arquitectura de microservicios con API Gateway, mensajería asíncrona con Apache Kafka, contenedorización con Docker, WebSockets para actualizaciones en tiempo real.",
+        "aria": "Ver proyecto: Sabor Mayor en GitHub"
+      }
+    ]
+  },
+  "contact": {
+    "headline": "¿Tienes un<br />proyecto?",
+    "info_text": "La mejor manera de contactarme es por correo o LinkedIn. Respondo en menos de 24 horas.",
+    "email_label": "Correo electrónico",
+    "form": {
+      "name_label": "Nombre",
+      "name_ph": "Tu nombre completo",
+      "name_err": "Por favor, ingresa tu nombre.",
+      "email_label": "Correo electrónico",
+      "email_ph": "tu@correo.com",
+      "email_err": "Ingresa un correo electrónico válido.",
+      "msg_label": "Mensaje",
+      "msg_ph": "Cuéntame sobre tu proyecto o idea…",
+      "msg_err": "Por favor, escribe tu mensaje.",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando",
+      "sent": "¡Enviado!",
+      "reset_btn": "Enviar mensaje"
+    },
+    "aria_form": "Formulario de contacto"
+  },
+  "footer": {
+    "copy": "&copy; 2026 <a href=\"#hero\">Santiago Castro</a>. Construido con cuidado.",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "aria_nav": "Links del pie de página"
+  }
+}

@@ -47,17 +47,39 @@
     <!-- ─── Navbar ──────────────────────────────────────────────────────────── -->
     <header class="navbar" id="navbar" role="banner">
       <div class="navbar__inner">
-        <a href="#hero" class="navbar__logo" aria-label="Ir al inicio">Santiago.C</a>
+        <a
+          href="#hero"
+          class="navbar__logo"
+          aria-label="Ir al inicio"
+          data-i18n-aria="nav.aria_logo"
+        >Santiago.C</a>
 
-        <nav class="navbar__links" aria-label="Navegación principal">
-          <a href="#about">Sobre mí</a>
-          <a href="#experience">Experiencia</a>
-          <a href="#skills">Habilidades</a>
-          <a href="#projects">Proyectos</a>
-          <a href="#contact">Contacto</a>
+        <nav
+          class="navbar__links"
+          aria-label="Navegación principal"
+          data-i18n-aria="nav.aria_main"
+        >
+          <a href="#about"      data-i18n="nav.about">Sobre mí</a>
+          <a href="#experience" data-i18n="nav.experience">Experiencia</a>
+          <a href="#skills"     data-i18n="nav.skills">Habilidades</a>
+          <a href="#projects"   data-i18n="nav.projects">Proyectos</a>
+          <a href="#contact"    data-i18n="nav.contact">Contacto</a>
         </nav>
 
-        <a href="#contact" class="btn btn--primary btn--sm navbar__cta">Trabajemos juntos</a>
+        <a href="#contact" class="btn btn--primary btn--sm navbar__cta" data-i18n="nav.cta">
+          Trabajemos juntos
+        </a>
+
+        <!-- Language switcher -->
+        <button
+          id="lang-switcher"
+          class="lang-switcher"
+          aria-label="Switch to English"
+        >
+          <span data-lang-active>ES</span>
+          <span class="lang-switcher__sep">/</span>
+          <span data-lang-next>EN</span>
+        </button>
 
         <button
           class="navbar__hamburger"
@@ -65,6 +87,7 @@
           aria-label="Abrir menú de navegación"
           aria-expanded="false"
           aria-controls="mobile-menu"
+          data-i18n-aria="nav.aria_hamburger"
         >
           <span></span>
           <span></span>
@@ -80,24 +103,30 @@
       role="dialog"
       aria-modal="true"
       aria-label="Menú de navegación"
+      data-i18n-aria="nav.aria_mobile"
     >
-      <a href="#about" class="mobile-link">Sobre mí</a>
-      <a href="#experience" class="mobile-link">Experiencia</a>
-      <a href="#skills" class="mobile-link">Habilidades</a>
-      <a href="#projects" class="mobile-link">Proyectos</a>
-      <a href="#contact" class="mobile-link">Contacto</a>
-      <a href="#contact" class="btn btn--primary">Trabajemos juntos</a>
+      <a href="#about"      class="mobile-link" data-i18n="nav.about">Sobre mí</a>
+      <a href="#experience" class="mobile-link" data-i18n="nav.experience">Experiencia</a>
+      <a href="#skills"     class="mobile-link" data-i18n="nav.skills">Habilidades</a>
+      <a href="#projects"   class="mobile-link" data-i18n="nav.projects">Proyectos</a>
+      <a href="#contact"    class="mobile-link" data-i18n="nav.contact">Contacto</a>
+      <a href="#contact"    class="btn btn--primary" data-i18n="nav.cta">Trabajemos juntos</a>
     </div>
 
     <main id="main-content">
       <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
-      <section class="hero" id="hero" aria-label="Presentación principal">
+      <section
+        class="hero"
+        id="hero"
+        aria-label="Presentación principal"
+        data-i18n-aria="hero.aria_section"
+      >
         <div class="hero__inner">
           <div class="hero__topbar">
-            <p class="hero__greeting">Hola, soy</p>
+            <p class="hero__greeting" data-i18n="hero.greeting">Hola, soy</p>
             <div class="hero__available">
               <div class="status-dot" aria-hidden="true"></div>
-              <span>Disponible para proyectos</span>
+              <span data-i18n="hero.available">Disponible para proyectos</span>
             </div>
           </div>
 
@@ -108,25 +137,30 @@
           </h1>
 
           <div class="hero__divider">
-            <div class="hero__role-wrap" aria-live="polite" aria-label="Rol profesional">
+            <div
+              class="hero__role-wrap"
+              aria-live="polite"
+              aria-label="Rol profesional"
+              data-i18n-aria="hero.aria_typed"
+            >
               <span id="typed-text"></span>
               <span class="typed-cursor" aria-hidden="true"></span>
             </div>
             <div class="hero__scroll" aria-hidden="true">
               <div class="scroll-line"></div>
-              <span>Scroll</span>
+              <span data-i18n="hero.scroll">Scroll</span>
             </div>
           </div>
 
           <div class="hero__footer">
-            <p class="hero__subtitle">
+            <p class="hero__subtitle" data-i18n="hero.subtitle">
               Ingeniero de Sistemas en formación en la Javeriana, impulsado por la innovación y la
               tecnología para resolver problemas reales. De LLMs en Henko AI a apps móviles con
               Flutter — construyo con análisis, creatividad y compromiso.
             </p>
             <div class="hero__actions">
-              <a href="#projects" class="btn btn--primary btn-magnetic">Ver mis proyectos</a>
-              <a href="#contact" class="btn btn--ghost btn-magnetic">Hablemos</a>
+              <a href="#projects" class="btn btn--primary btn-magnetic" data-i18n="hero.cta_projects">Ver mis proyectos</a>
+              <a href="#contact"  class="btn btn--ghost   btn-magnetic" data-i18n="hero.cta_talk">Hablemos</a>
             </div>
           </div>
         </div>
@@ -136,43 +170,47 @@
       <section class="about" id="about" aria-labelledby="about-title">
         <div class="about__inner">
           <div class="about__headline-wrap reveal reveal--scale">
-            <h2 class="about__headline" id="about-title">
-              Innovación
-              <br />
-              que se vuelve
-              <br />
-              código real.
+            <h2
+              class="about__headline"
+              id="about-title"
+              data-i18n-html="about.headline"
+            >
+              Innovación<br />que se vuelve<br />código real.
             </h2>
           </div>
 
           <div class="about__body reveal">
             <div class="about__aside">
               <div class="about__image">
-                <img src="assets/images/profile.jpg" alt="Foto de Santiago Castro" />
+                <img
+                  src="assets/images/profile.jpg"
+                  alt="Foto de Santiago Castro"
+                  data-i18n-aria="about.aria_img"
+                />
                 <div class="about__badge">
                   <div class="status-dot"></div>
-                  <span>Disponible</span>
+                  <span data-i18n="about.available_badge">Disponible</span>
                 </div>
               </div>
               <div class="about__tags">
-                <span class="about__tag">Full Stack</span>
-                <span class="about__tag">Prompt Engineering</span>
-                <span class="about__tag">AI / LLM</span>
-                <span class="about__tag">Liderazgo técnico</span>
-                <span class="about__tag">Design Thinking</span>
-                <span class="about__tag">Inglés B2</span>
+                <span class="about__tag" data-i18n="about.tags.0">Full Stack</span>
+                <span class="about__tag" data-i18n="about.tags.1">Prompt Engineering</span>
+                <span class="about__tag" data-i18n="about.tags.2">AI / LLM</span>
+                <span class="about__tag" data-i18n="about.tags.3">Liderazgo técnico</span>
+                <span class="about__tag" data-i18n="about.tags.4">Design Thinking</span>
+                <span class="about__tag" data-i18n="about.tags.5">Inglés B2</span>
               </div>
             </div>
 
             <div class="about__content">
-              <p class="about__description">
+              <p class="about__description" data-i18n="about.desc1">
                 Soy estudiante de Ingeniería de Sistemas en la Pontificia Universidad Javeriana y
                 llevo años convirtiendo necesidades reales en sistemas que funcionan. En Henko AI
                 diseñé e implementé prompts para LLMs que llegaron a chatbots conversacionales
                 reales — aprendí de primera mano cómo traducir lo que un cliente necesita en algo
                 que una IA entiende y ejecuta bien.
               </p>
-              <p class="about__description">
+              <p class="about__description" data-i18n="about.desc2">
                 Dentro de la Javeriana soy monitor en tres frentes: Programación Avanzada, el
                 Semillero de Logística y Producción, e Innovación y Emprendimiento. Ese rol me
                 enseñó a coordinar equipos, definir alcances de software y explicar lo complejo de
@@ -184,6 +222,7 @@
                 href="assets/docs/CV_Santiago_Castro_G.pdf"
                 class="btn btn--primary"
                 target="_blank"
+                data-i18n="about.cv_btn"
               >
                 Descargar CV
               </a>
@@ -196,71 +235,75 @@
       <section class="experience" id="experience" aria-labelledby="experience-title">
         <div class="experience__inner">
           <header class="experience__header">
-            <h2 class="section-title reveal reveal--left" id="experience-title">
+            <h2
+              class="section-title reveal reveal--left"
+              id="experience-title"
+              data-i18n="experience.title"
+            >
               Donde he aportado
             </h2>
           </header>
 
           <div class="experience__timeline">
-            <!-- Monitor Estructuras de Datos -->
+            <!-- Item 0: Monitor Programación -->
             <article class="exp-item reveal reveal--left">
               <div class="exp-item__meta">
-                <span class="exp-item__period">2024 — 2025</span>
-                <span class="exp-item__type">Académico</span>
+                <span class="exp-item__period" data-i18n="experience.items.0.period">2024 — 2025</span>
+                <span class="exp-item__type"   data-i18n="experience.items.0.type">Académico</span>
               </div>
               <div class="exp-item__content">
-                <h3 class="exp-item__role">
+                <h3 class="exp-item__role" data-i18n="experience.items.0.role">
                   Monitor — Programación Avanzada y Estructuras de Datos
                 </h3>
-                <p class="exp-item__company">Pontificia Universidad Javeriana</p>
-                <p class="exp-item__desc">
+                <p class="exp-item__company" data-i18n="experience.items.0.company">Pontificia Universidad Javeriana</p>
+                <p class="exp-item__desc" data-i18n="experience.items.0.desc">
                   Acompañé a estudiantes en los cursos de Programación Avanzada y Estructuras de
                   Datos: resolución de dudas, revisión de código y talleres prácticos en Java y C++.
                   Aprendo más explicando que leyendo — ese rol me lo confirmó.
                 </p>
                 <div class="exp-item__tags">
-                  <span class="skill-tag">Java</span>
-                  <span class="skill-tag">POO</span>
-                  <span class="skill-tag">C++</span>
-                  <span class="skill-tag">Algoritmos</span>
+                  <span class="skill-tag" data-i18n="experience.items.0.tags.0">Java</span>
+                  <span class="skill-tag" data-i18n="experience.items.0.tags.1">POO</span>
+                  <span class="skill-tag" data-i18n="experience.items.0.tags.2">C++</span>
+                  <span class="skill-tag" data-i18n="experience.items.0.tags.3">Algoritmos</span>
                 </div>
               </div>
             </article>
 
-            <!-- Semillero Logística -->
+            <!-- Item 1: Semillero Logística -->
             <article class="exp-item reveal reveal--left">
               <div class="exp-item__meta">
-                <span class="exp-item__period">Enero 2025 — Junio 2026</span>
-                <span class="exp-item__type">Investigación</span>
+                <span class="exp-item__period" data-i18n="experience.items.1.period">Enero 2025 — Junio 2026</span>
+                <span class="exp-item__type"   data-i18n="experience.items.1.type">Investigación</span>
               </div>
               <div class="exp-item__content">
-                <h3 class="exp-item__role">Semillero de Logística y Producción</h3>
-                <p class="exp-item__company">Pontificia Universidad Javeriana</p>
-                <p class="exp-item__desc">
+                <h3 class="exp-item__role" data-i18n="experience.items.1.role">Semillero de Logística y Producción</h3>
+                <p class="exp-item__company" data-i18n="experience.items.1.company">Pontificia Universidad Javeriana</p>
+                <p class="exp-item__desc" data-i18n="experience.items.1.desc">
                   Lideré el diseño y desarrollo de una app de planificación orientada a optimizar
                   procesos logísticos dentro del semillero de investigación. Coordiné el equipo,
                   definí el alcance del producto y llevé la idea desde una necesidad detectada hasta
                   un prototipo funcional.
                 </p>
                 <div class="exp-item__tags">
-                  <span class="skill-tag">Gestión de proyectos</span>
-                  <span class="skill-tag">Flutter</span>
-                  <span class="skill-tag">Scrum</span>
-                  <span class="skill-tag">R</span>
+                  <span class="skill-tag" data-i18n="experience.items.1.tags.0">Gestión de proyectos</span>
+                  <span class="skill-tag" data-i18n="experience.items.1.tags.1">Flutter</span>
+                  <span class="skill-tag" data-i18n="experience.items.1.tags.2">Scrum</span>
+                  <span class="skill-tag" data-i18n="experience.items.1.tags.3">R</span>
                 </div>
               </div>
             </article>
 
-            <!-- Henko AI -->
+            <!-- Item 2: Henko AI -->
             <article class="exp-item reveal reveal--left">
               <div class="exp-item__meta">
-                <span class="exp-item__period">Julio 2025 — Octubre 2025</span>
-                <span class="exp-item__type">Remoto · Empresa</span>
+                <span class="exp-item__period" data-i18n="experience.items.2.period">Julio 2025 — Octubre 2025</span>
+                <span class="exp-item__type"   data-i18n="experience.items.2.type">Remoto · Empresa</span>
               </div>
               <div class="exp-item__content">
-                <h3 class="exp-item__role">Ingeniero de Prompts</h3>
-                <p class="exp-item__company">Henko AI</p>
-                <p class="exp-item__desc">
+                <h3 class="exp-item__role" data-i18n="experience.items.2.role">Ingeniero de Prompts</h3>
+                <p class="exp-item__company" data-i18n="experience.items.2.company">Henko AI</p>
+                <p class="exp-item__desc" data-i18n="experience.items.2.desc">
                   Diseñé e implementé prompts para modelos de lenguaje (LLMs) orientados a chatbots
                   conversacionales para distintos clientes. Me reuní directamente con cada cliente
                   para levantar requerimientos sobre la personalidad y comportamiento del chatbot, y
@@ -268,33 +311,33 @@
                   — entregando sistemas funcionales a negocios en etapa de adaptación digital.
                 </p>
                 <div class="exp-item__tags">
-                  <span class="skill-tag">Prompt Engineering</span>
-                  <span class="skill-tag">LLMs</span>
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">Claude Code</span>
+                  <span class="skill-tag" data-i18n="experience.items.2.tags.0">Prompt Engineering</span>
+                  <span class="skill-tag" data-i18n="experience.items.2.tags.1">LLMs</span>
+                  <span class="skill-tag" data-i18n="experience.items.2.tags.2">Python</span>
+                  <span class="skill-tag" data-i18n="experience.items.2.tags.3">Claude Code</span>
                 </div>
               </div>
             </article>
 
-            <!-- Monitor Innovación -->
+            <!-- Item 3: Monitor Innovación -->
             <article class="exp-item reveal reveal--left">
               <div class="exp-item__meta">
-                <span class="exp-item__period">Enero 2026 — Junio 2026</span>
-                <span class="exp-item__type">Académico</span>
+                <span class="exp-item__period" data-i18n="experience.items.3.period">Enero 2026 — Junio 2026</span>
+                <span class="exp-item__type"   data-i18n="experience.items.3.type">Académico</span>
               </div>
               <div class="exp-item__content">
-                <h3 class="exp-item__role">Monitor — Innovación y Emprendimiento</h3>
-                <p class="exp-item__company">Pontificia Universidad Javeriana</p>
-                <p class="exp-item__desc">
+                <h3 class="exp-item__role" data-i18n="experience.items.3.role">Monitor — Innovación y Emprendimiento</h3>
+                <p class="exp-item__company" data-i18n="experience.items.3.company">Pontificia Universidad Javeriana</p>
+                <p class="exp-item__desc" data-i18n="experience.items.3.desc">
                   Retroalimenté pitches de equipos de estudiantes con propuestas tecnológicas,
                   aplicando marcos de Lean Startup y Design Thinking para ajustar su propuesta de
                   valor y modelo de negocio. El foco siempre fue: ¿el problema es real y vale la
                   pena resolverlo?
                 </p>
                 <div class="exp-item__tags">
-                  <span class="skill-tag">Design Thinking</span>
-                  <span class="skill-tag">Lean Startup</span>
-                  <span class="skill-tag">Pitch Feedback</span>
+                  <span class="skill-tag" data-i18n="experience.items.3.tags.0">Design Thinking</span>
+                  <span class="skill-tag" data-i18n="experience.items.3.tags.1">Lean Startup</span>
+                  <span class="skill-tag" data-i18n="experience.items.3.tags.2">Pitch Feedback</span>
                 </div>
               </div>
             </article>
@@ -306,14 +349,14 @@
       <section class="skills" id="skills" aria-labelledby="skills-title">
         <div class="skills__inner">
           <header class="skills__header">
-            <p class="section-label reveal">Stack técnico</p>
-            <h2 class="section-title reveal" id="skills-title">Lo que traigo a la mesa</h2>
+            <p class="section-label reveal" data-i18n="skills.label">Stack técnico</p>
+            <h2 class="section-title reveal" id="skills-title" data-i18n="skills.title">Lo que traigo a la mesa</h2>
           </header>
 
           <div class="skills__grid reveal">
             <div class="skills__col" style="--col-i: 0">
               <span class="skills__num" aria-hidden="true">01</span>
-              <h3 class="skills__cat">Lenguajes</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.0">Lenguajes</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">Java</li>
                 <li class="skills__list-item is-core">Kotlin</li>
@@ -327,7 +370,7 @@
 
             <div class="skills__col" style="--col-i: 1">
               <span class="skills__num" aria-hidden="true">02</span>
-              <h3 class="skills__cat">Frontend</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.1">Frontend</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">Angular</li>
                 <li class="skills__list-item is-core">SCSS</li>
@@ -339,7 +382,7 @@
 
             <div class="skills__col" style="--col-i: 2">
               <span class="skills__num" aria-hidden="true">03</span>
-              <h3 class="skills__cat">Backend</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.2">Backend</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">Spring Boot</li>
                 <li class="skills__list-item is-core">JPA</li>
@@ -351,7 +394,7 @@
 
             <div class="skills__col" style="--col-i: 3">
               <span class="skills__num" aria-hidden="true">04</span>
-              <h3 class="skills__cat">Bases de datos</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.3">Bases de datos</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">PostgreSQL</li>
                 <li class="skills__list-item is-core">H2</li>
@@ -363,7 +406,7 @@
 
             <div class="skills__col" style="--col-i: 4">
               <span class="skills__num" aria-hidden="true">05</span>
-              <h3 class="skills__cat">Mobile</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.4">Mobile</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">Flutter</li>
                 <li class="skills__list-item is-core">Jetpack Compose</li>
@@ -373,7 +416,7 @@
 
             <div class="skills__col" style="--col-i: 5">
               <span class="skills__num" aria-hidden="true">06</span>
-              <h3 class="skills__cat">DevOps & Cloud</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.5">DevOps &amp; Cloud</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">Git</li>
                 <li class="skills__list-item">Docker</li>
@@ -384,7 +427,7 @@
 
             <div class="skills__col" style="--col-i: 6">
               <span class="skills__num" aria-hidden="true">07</span>
-              <h3 class="skills__cat">AI & LLM</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.6">AI &amp; LLM</h3>
               <ul class="skills__list">
                 <li class="skills__list-item is-core">Prompt Engineering</li>
                 <li class="skills__list-item is-core">Claude Code</li>
@@ -395,7 +438,7 @@
 
             <div class="skills__col" style="--col-i: 7">
               <span class="skills__num" aria-hidden="true">08</span>
-              <h3 class="skills__cat">Metodologías</h3>
+              <h3 class="skills__cat" data-i18n="skills.categories.7">Metodologías</h3>
               <ul class="skills__list">
                 <li class="skills__list-item">Design Thinking</li>
                 <li class="skills__list-item">Lean Startup</li>
@@ -412,28 +455,34 @@
       <!-- ─── Projects ──────────────────────────────────────────────────────── -->
       <section class="projects" id="projects" aria-labelledby="projects-title">
         <div class="projects__inner">
-          <h2 class="section-title reveal reveal--right" id="projects-title">
+          <h2
+            class="section-title reveal reveal--right"
+            id="projects-title"
+            data-i18n="projects.title"
+          >
             Lo que he construido
           </h2>
 
           <div class="projects__list">
+            <!-- Project 0: LumaResort -->
             <a
               href="https://github.com/Santcar05/lumaResort"
               target="_blank"
               rel="noopener noreferrer"
               class="project-row reveal reveal--right"
               aria-label="Ver proyecto: LumaResort en GitHub"
+              data-i18n-aria="projects.items.0.aria"
             >
               <div class="project-row__left">
                 <span class="project-row__num" aria-hidden="true">01</span>
                 <div class="project-row__info">
-                  <h3 class="project-row__name">LumaResort</h3>
-                  <p class="project-row__desc">
+                  <h3 class="project-row__name" data-i18n="projects.items.0.name">LumaResort</h3>
+                  <p class="project-row__desc" data-i18n="projects.items.0.desc">
                     Sistema integral de gestión hotelera en Java 21 con Spring Boot. Cubre reservas
                     online, habitaciones, clientes y empleados desde un panel de administración con
                     dos roles de usuario, API REST y persistencia con JPA.
                   </p>
-                  <p class="project-row__learning">
+                  <p class="project-row__learning" data-i18n="projects.items.0.learning">
                     Arquitectura por capas (controllers/services/repos), Spring Data JPA, gestión de
                     roles, diseño de APIs RESTful production-ready.
                   </p>
@@ -450,23 +499,25 @@
               </div>
             </a>
 
+            <!-- Project 1: SoundLink -->
             <a
               href="https://github.com/Santcar05/SoundLink"
               target="_blank"
               rel="noopener noreferrer"
               class="project-row reveal reveal--right"
               aria-label="Ver proyecto: SoundLink en GitHub"
+              data-i18n-aria="projects.items.1.aria"
             >
               <div class="project-row__left">
                 <span class="project-row__num" aria-hidden="true">02</span>
                 <div class="project-row__info">
-                  <h3 class="project-row__name">SoundLink</h3>
-                  <p class="project-row__desc">
+                  <h3 class="project-row__name" data-i18n="projects.items.1.name">SoundLink</h3>
+                  <p class="project-row__desc" data-i18n="projects.items.1.desc">
                     Ecosistema musical inteligente para Android que conecta artistas mediante IA. Su
                     algoritmo de matching predictivo analiza el ADN sonoro de cada usuario para
                     crear colaboraciones significativas, con studio virtual y gestión de proyectos.
                   </p>
-                  <p class="project-row__learning">
+                  <p class="project-row__learning" data-i18n="projects.items.1.learning">
                     Desarrollo Android moderno con Jetpack Compose y MVVM, integración de IA en apps
                     móviles, algoritmos de recomendación, arquitectura cliente-servidor.
                   </p>
@@ -483,23 +534,25 @@
               </div>
             </a>
 
+            <!-- Project 2: Sistema de Préstamos -->
             <a
               href="https://github.com/Santcar05/PROYECTO_DISTRIBUIDOS"
               target="_blank"
               rel="noopener noreferrer"
               class="project-row reveal reveal--right"
               aria-label="Ver proyecto: Sistema de Préstamos Distribuido en GitHub"
+              data-i18n-aria="projects.items.2.aria"
             >
               <div class="project-row__left">
                 <span class="project-row__num" aria-hidden="true">03</span>
                 <div class="project-row__info">
-                  <h3 class="project-row__name">Sistema de Préstamos Distribuido</h3>
-                  <p class="project-row__desc">
+                  <h3 class="project-row__name" data-i18n="projects.items.2.name">Sistema de Préstamos Distribuido</h3>
+                  <p class="project-row__desc" data-i18n="projects.items.2.desc">
                     Sistema distribuido de gestión de préstamos bibliotecarios con múltiples sedes
                     independientes. Actores autónomos para renovaciones, devoluciones y préstamos
                     sincronizados en tiempo real mediante mensajería asíncrona con ZeroMQ.
                   </p>
-                  <p class="project-row__learning">
+                  <p class="project-row__learning" data-i18n="projects.items.2.learning">
                     Patrones de mensajería asíncrona, coordinación entre nodos independientes,
                     consistencia de datos en arquitecturas distribuidas multi-nodo.
                   </p>
@@ -515,23 +568,25 @@
               </div>
             </a>
 
+            <!-- Project 3: CodeQuest -->
             <a
               href="https://github.com/Santcar05/CodeQuestSolution"
               target="_blank"
               rel="noopener noreferrer"
               class="project-row reveal reveal--right"
               aria-label="Ver proyecto: CodeQuest en GitHub"
+              data-i18n-aria="projects.items.3.aria"
             >
               <div class="project-row__left">
                 <span class="project-row__num" aria-hidden="true">04</span>
                 <div class="project-row__info">
-                  <h3 class="project-row__name">CodeQuest</h3>
-                  <p class="project-row__desc">
+                  <h3 class="project-row__name" data-i18n="projects.items.3.name">CodeQuest</h3>
+                  <p class="project-row__desc" data-i18n="projects.items.3.desc">
                     Plataforma educativa de programación, estilo Udemy, con ejecución de código en
                     línea via JDoodle API. Gamificación con logros y badges, roadmaps de carrera,
                     planes premium con Stripe y explicaciones de código generadas con IA.
                   </p>
-                  <p class="project-row__learning">
+                  <p class="project-row__learning" data-i18n="projects.items.3.learning">
                     Integración con APIs externas (Stripe, JDoodle), sistemas de gamificación,
                     gestión de pagos y suscripciones premium, arquitectura multi-dominio de negocio.
                   </p>
@@ -548,24 +603,26 @@
               </div>
             </a>
 
+            <!-- Project 4: Sabor Mayor -->
             <a
               href="https://github.com/Santcar05/Sabor_Mayor"
               target="_blank"
               rel="noopener noreferrer"
               class="project-row reveal reveal--right"
               aria-label="Ver proyecto: Sabor Mayor en GitHub"
+              data-i18n-aria="projects.items.4.aria"
             >
               <div class="project-row__left">
                 <span class="project-row__num" aria-hidden="true">05</span>
                 <div class="project-row__info">
-                  <h3 class="project-row__name">Sabor Mayor</h3>
-                  <p class="project-row__desc">
+                  <h3 class="project-row__name" data-i18n="projects.items.4.name">Sabor Mayor</h3>
+                  <p class="project-row__desc" data-i18n="projects.items.4.desc">
                     Plataforma digital para restaurante de alta experiencia construida con 14
                     microservicios independientes. Digitaliza el ciclo completo: reservas, pedidos,
                     KDS de cocina en tiempo real, fidelización y métricas. Cinco roles: cliente,
                     mesero, cocinero, admin y super admin.
                   </p>
-                  <p class="project-row__learning">
+                  <p class="project-row__learning" data-i18n="projects.items.4.learning">
                     Arquitectura de microservicios con API Gateway, mensajería asíncrona con Apache
                     Kafka, contenedorización con Docker, WebSockets para actualizaciones en tiempo
                     real.
@@ -590,10 +647,12 @@
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="contact__inner">
           <div class="contact__cta reveal reveal--scale">
-            <h2 class="contact__big-question" id="contact-title">
-              ¿Tienes un
-              <br />
-              proyecto?
+            <h2
+              class="contact__big-question"
+              id="contact-title"
+              data-i18n-html="contact.headline"
+            >
+              ¿Tienes un<br />proyecto?
             </h2>
             <a href="mailto:sacastro.scg@gmail.com" class="contact__email-link">
               sacastro.scg@gmail.com
@@ -602,7 +661,7 @@
 
           <div class="contact__layout">
             <div class="contact__info reveal">
-              <p class="contact__info-text">
+              <p class="contact__info-text" data-i18n="contact.info_text">
                 La mejor manera de contactarme es por correo o LinkedIn. Respondo en menos de 24
                 horas.
               </p>
@@ -625,7 +684,7 @@
                     </svg>
                   </div>
                   <div class="social-label">
-                    <strong>Correo electrónico</strong>
+                    <strong data-i18n="contact.email_label">Correo electrónico</strong>
                     <span>sacastro.scg@gmail.com</span>
                   </div>
                 </a>
@@ -687,6 +746,7 @@
               id="contact-form"
               novalidate
               aria-label="Formulario de contacto"
+              data-i18n-aria="contact.aria_form"
             >
               <input type="hidden" name="access_key" value="5aa70606-cc25-441b-807f-b2c4f9699d02" />
               <input
@@ -695,8 +755,9 @@
                 value="Nuevo mensaje desde tu portfolio — Santiago Castro"
               />
               <input type="hidden" name="from_name" value="Portfolio de Santiago" />
+
               <div class="contact__form-group">
-                <label for="name">Nombre</label>
+                <label for="name" data-i18n="contact.form.name_label">Nombre</label>
                 <input
                   type="text"
                   id="name"
@@ -704,14 +765,15 @@
                   placeholder="Tu nombre completo"
                   autocomplete="name"
                   required
+                  data-i18n-placeholder="contact.form.name_ph"
                 />
-                <span class="field-error" id="name-error" aria-live="polite">
+                <span class="field-error" id="name-error" aria-live="polite" data-i18n="contact.form.name_err">
                   Por favor, ingresa tu nombre.
                 </span>
               </div>
 
               <div class="contact__form-group">
-                <label for="email">Correo electrónico</label>
+                <label for="email" data-i18n="contact.form.email_label">Correo electrónico</label>
                 <input
                   type="email"
                   id="email"
@@ -719,27 +781,34 @@
                   placeholder="tu@correo.com"
                   autocomplete="email"
                   required
+                  data-i18n-placeholder="contact.form.email_ph"
                 />
-                <span class="field-error" id="email-error" aria-live="polite">
+                <span class="field-error" id="email-error" aria-live="polite" data-i18n="contact.form.email_err">
                   Ingresa un correo electrónico válido.
                 </span>
               </div>
 
               <div class="contact__form-group">
-                <label for="message">Mensaje</label>
+                <label for="message" data-i18n="contact.form.msg_label">Mensaje</label>
                 <textarea
                   id="message"
                   name="message"
                   placeholder="Cuéntame sobre tu proyecto o idea…"
                   required
+                  data-i18n-placeholder="contact.form.msg_ph"
                 ></textarea>
-                <span class="field-error" id="message-error" aria-live="polite">
+                <span class="field-error" id="message-error" aria-live="polite" data-i18n="contact.form.msg_err">
                   Por favor, escribe tu mensaje.
                 </span>
               </div>
 
               <div class="contact__form-footer">
-                <button type="submit" class="btn btn--primary btn-magnetic" id="submit-btn">
+                <button
+                  type="submit"
+                  class="btn btn--primary btn-magnetic"
+                  id="submit-btn"
+                  data-i18n="contact.form.submit"
+                >
                   Enviar mensaje
                 </button>
                 <p class="contact__form-status" id="form-status" aria-live="polite"></p>
@@ -753,20 +822,26 @@
     <!-- ─── Footer ───────────────────────────────────────────────────────────── -->
     <footer class="footer" role="contentinfo">
       <div class="footer__inner">
-        <p class="footer__copy">
+        <p class="footer__copy" data-i18n-html="footer.copy">
           &copy; 2026
           <a href="#hero">Santiago Castro</a>
           . Construido con cuidado.
         </p>
-        <nav class="footer__links" aria-label="Links del pie de página">
-          <a href="#about">Sobre mí</a>
-          <a href="#experience">Experiencia</a>
-          <a href="#projects">Proyectos</a>
-          <a href="#contact">Contacto</a>
+        <nav
+          class="footer__links"
+          aria-label="Links del pie de página"
+          data-i18n-aria="footer.aria_nav"
+        >
+          <a href="#about"      data-i18n="footer.about">Sobre mí</a>
+          <a href="#experience" data-i18n="footer.experience">Experiencia</a>
+          <a href="#projects"   data-i18n="footer.projects">Proyectos</a>
+          <a href="#contact"    data-i18n="footer.contact">Contacto</a>
         </nav>
       </div>
     </footer>
 
-    <script src="assets/js/main.js"></script>
+    <!-- i18n loads first (no defer) so window.i18n exists before main.js -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js" defer></script>
   </body>
 </html>

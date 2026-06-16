@@ -119,14 +119,17 @@
     const el = document.getElementById('typed-text');
     if (!el) return;
 
-    const roles = ['Desarrollador Full Stack', 'Ingeniero de Prompts', 'Dev Mobile & AI'];
+    let roles = window.i18n
+      ? window.i18n.t('hero.roles')
+      : ['Desarrollador Full Stack', 'Ingeniero de Prompts', 'Dev Mobile & AI'];
 
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
+    let timer;
 
     function type() {
-      const current = roles[roleIndex];
+      const current = Array.isArray(roles) ? roles[roleIndex] : roles;
 
       if (isDeleting) {
         charIndex--;
@@ -143,15 +146,26 @@
         isDeleting = true;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
+        roleIndex = (roleIndex + 1) % (Array.isArray(roles) ? roles.length : 1);
         delay = 350;
       }
 
-      setTimeout(type, delay);
+      timer = setTimeout(type, delay);
     }
 
     // Delay start until hero animation completes
-    setTimeout(type, 750);
+    timer = setTimeout(type, 750);
+
+    // Restart with new language roles on lang change
+    document.addEventListener('langchange', function () {
+      clearTimeout(timer);
+      roles = window.i18n ? window.i18n.t('hero.roles') : roles;
+      roleIndex = 0;
+      charIndex = 0;
+      isDeleting = false;
+      el.textContent = '';
+      timer = setTimeout(type, 350);
+    });
   }
 
   // ─── Scroll-reveal animations ────────────────────────────────────────────────
@@ -289,9 +303,11 @@
 
       if (!valid) return;
 
+      const i = window.i18n;
+
       // Sending state
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando';
+      submitBtn.textContent = i ? i.t('contact.form.sending') : 'Enviando';
       submitBtn.classList.add('btn--sending');
       if (statusEl) statusEl.textContent = '';
 
@@ -303,6 +319,8 @@
         const data = await response.json();
 
         if (data.success) {
+          const sentLabel  = i ? i.t('contact.form.sent')      : '¡Enviado!';
+          const resetLabel = i ? i.t('contact.form.reset_btn') : 'Enviar mensaje';
           submitBtn.classList.remove('btn--sending');
           submitBtn.classList.add('btn--success');
           submitBtn.innerHTML = `
@@ -310,24 +328,29 @@
                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
-            ¡Enviado!
+            ${sentLabel}
           `;
           form.reset();
 
           setTimeout(() => {
             submitBtn.disabled = false;
             submitBtn.classList.remove('btn--success');
-            submitBtn.textContent = 'Enviar mensaje';
+            submitBtn.textContent = resetLabel;
           }, 3000);
         } else {
-          throw new Error(data.message || 'Error al enviar');
+          throw new Error(data.message || 'Error');
         }
       } catch (err) {
+        const errLabel   = i ? i.t('contact.form.reset_btn') : 'Enviar mensaje';
         submitBtn.classList.remove('btn--sending');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar mensaje';
+        submitBtn.textContent = errLabel;
         if (statusEl) {
-          statusEl.textContent = 'Error al enviar. Inténtalo de nuevo o escríbeme directamente.';
+          statusEl.textContent = i
+            ? (i.current() === 'es'
+                ? 'Error al enviar. Inténtalo de nuevo o escríbeme directamente.'
+                : 'Failed to send. Try again or email me directly.')
+            : 'Error al enviar.';
           statusEl.style.color = '#f87171';
         }
       }
