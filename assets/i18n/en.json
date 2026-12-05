@@ -116,6 +116,12 @@
     "title": "What I've built",
     "items": [
       {
+        "name": "MiMédica",
+        "desc": "Mobile app for caregivers who manage a relative's long-term treatment. It works out when each medicine will run out and starts handling it ten days earlier, with a photo of the prescription, a home screen sorted by urgency and refill tracking.",
+        "learning": "Flutter with Riverpod and go_router, Supabase with row-level security (RLS), scheduled on-device notifications, tests for the run-out calculation and a git flow branching model.",
+        "aria": "View project: MiMédica on GitHub"
+      },
+      {
         "name": "LumaResort",
         "desc": "Full-featured hotel management system in Java 21 with Spring Boot. Covers online reservations, rooms, guests, and staff from an admin panel with two user roles, REST API, and JPA persistence.",
         "learning": "Layered architecture (controllers/services/repos), Spring Data JPA, role management, production-ready RESTful API design.",

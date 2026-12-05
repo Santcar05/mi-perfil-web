@@ -116,6 +116,12 @@
     "title": "Lo que he construido",
     "items": [
       {
+        "name": "MiMédica",
+        "desc": "App móvil para cuidadores que gestionan el tratamiento crónico de un familiar. Calcula cuándo se acaba cada medicamento y empieza a gestionarlo diez días antes, con foto de la fórmula, inicio ordenado por urgencia y seguimiento de la reposición.",
+        "learning": "Flutter con Riverpod y go_router, Supabase con seguridad por filas (RLS), notificaciones programadas en el teléfono, pruebas del cálculo de agotamiento y flujo de ramas con git flow.",
+        "aria": "Ver proyecto: MiMédica en GitHub"
+      },
+      {
         "name": "LumaResort",
         "desc": "Sistema integral de gestión hotelera en Java 21 con Spring Boot. Cubre reservas online, habitaciones, clientes y empleados desde un panel de administración con dos roles de usuario, API REST y persistencia con JPA.",
         "learning": "Arquitectura por capas (controllers/services/repos), Spring Data JPA, gestión de roles, diseño de APIs RESTful production-ready.",
