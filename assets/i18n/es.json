@@ -25,14 +25,21 @@
   "about": {
     "headline": "Innovación<br />que se vuelve<br />código real",
     "available_badge": "Disponible",
-    "tags": ["Full Stack", "Prompt Engineering", "AI / LLM", "Liderazgo técnico", "Design Thinking", "Inglés B2"],
+    "tags": [
+      "Full Stack",
+      "Prompt Engineering",
+      "AI / LLM",
+      "Liderazgo técnico",
+      "Design Thinking",
+      "Inglés B2"
+    ],
     "desc1": "Soy estudiante de Ingeniería de Sistemas en la Pontificia Universidad Javeriana y llevo años convirtiendo necesidades reales en sistemas que funcionan. En Henko AI diseñé e implementé prompts para LLMs que llegaron a chatbots conversacionales reales — aprendí de primera mano cómo traducir lo que un cliente necesita en algo que una IA entiende y ejecuta bien.",
     "desc2": "Dentro de la Javeriana soy monitor en tres frentes: Programación Avanzada, el Semillero de Logística y Producción, e Innovación y Emprendimiento. Ese rol me enseñó a coordinar equipos, definir alcances de software y explicar lo complejo de forma simple. Disfruto colaborar en equipos multidisciplinarios y busco siempre innovar en cada paso — porque el mejor software no es el más sofisticado, es el que resuelve algo real.",
     "cv_btn": "Descargar CV",
     "aria_img": "Foto de Santiago Castro"
   },
   "experience": {
-    "title": "Donde he aportado",
+    "title": "Mis aportes",
     "items": [
       {
         "period": "2024 — 2025",
@@ -71,7 +78,16 @@
   "skills": {
     "label": "Stack técnico",
     "title": "Lo que traigo a la mesa",
-    "categories": ["Lenguajes", "Frontend", "Backend", "Bases de datos", "Mobile", "DevOps & Cloud", "AI & LLM", "Metodologías"]
+    "categories": [
+      "Lenguajes",
+      "Frontend",
+      "Backend",
+      "Bases de datos",
+      "Mobile",
+      "DevOps & Cloud",
+      "AI & LLM",
+      "Metodologías"
+    ]
   },
   "projects": {
     "title": "Lo que he construido",
