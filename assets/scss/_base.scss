@@ -30,7 +30,7 @@ h1, h2, h3 {
 }
 
 // ─── El gesto firma: bloque cursor ───────────────────────────────────────────
-.block {
+@mixin cursor-block {
   display: inline-block;
   width: 0.34em;
   height: 0.68em;
@@ -38,6 +38,7 @@ h1, h2, h3 {
   background: currentColor;
   vertical-align: baseline;
 }
+.block { @include cursor-block; }
 .block--brick { background: $brick; }
 
 @keyframes blink { 50% { opacity: 0; } }
@@ -49,7 +50,11 @@ h1, h2, h3 {
   margin-bottom: clamp(32px, 5vw, 72px);
   text-wrap: balance;
 
-  .block { background: $brick; }
+  > span::after {
+    content: '';
+    @include cursor-block;
+    background: $brick;
+  }
 }
 
 // Entrada de los títulos: se descubren de abajo hacia arriba

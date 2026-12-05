@@ -3,7 +3,7 @@
   color: $ink;
 
   .title { font-size: clamp(4.2rem, 15vw, 15rem); line-height: 1; }
-  .title .block { background: $ink; animation: blink 1s steps(1) infinite; }
+  .title > span::after { background: $ink; animation: blink 1s steps(1) infinite; }
 
   &__email {
     display: inline-block;

@@ -116,6 +116,11 @@
     transform-origin: left center;
   }
 
+  &__statement > span::after {
+    content: '';
+    @include cursor-block;
+  }
+
   &__beat--end {
     align-items: flex-start;
     gap: 32px;
@@ -129,7 +134,7 @@
 // Con movimiento, los dos últimos tiempos viven sobre la cortina tinta
 .hero:not(.k-static) {
   .hero__beat--statement, .hero__beat--end { color: $bone; }
-  .hero__statement .block { background: $brick; }
+  .hero__statement > span::after { background: $brick; }
 }
 
 // ─── Celular: coreografía propia, la primera línea sube en vez de abrirse ────
