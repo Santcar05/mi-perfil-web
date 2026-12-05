@@ -14,7 +14,11 @@
   "hero": {
     "greeting": "Hola, soy",
     "available": "Disponible para proyectos",
-    "roles": ["Desarrollador Full Stack", "Ingeniero de Prompts", "Dev Mobile & AI"],
+    "roles": [
+      "Desarrollador Full Stack",
+      "Ingeniero de Prompts",
+      "Dev Mobile & AI"
+    ],
     "subtitle": "Ingeniero de Sistemas en formación en la Javeriana, impulsado por la innovación y la tecnología para resolver problemas reales. De LLMs en Henko AI a apps móviles con Flutter — construyo con análisis, creatividad y compromiso.",
     "cta_projects": "Ver mis proyectos",
     "cta_talk": "Hablemos",
@@ -23,24 +27,35 @@
     "aria_typed": "Rol profesional"
   },
   "about": {
-    "headline": "Innovación<br />que se vuelve<br />código real.",
+    "headline": "Innovación<br />que se vuelve<br />código real",
     "available_badge": "Disponible",
-    "tags": ["Full Stack", "Prompt Engineering", "AI / LLM", "Liderazgo técnico", "Design Thinking", "Inglés B2"],
+    "tags": [
+      "Full Stack",
+      "Prompt Engineering",
+      "AI / LLM",
+      "Liderazgo técnico",
+      "Design Thinking",
+      "Inglés B2"
+    ],
     "desc1": "Soy estudiante de Ingeniería de Sistemas en la Pontificia Universidad Javeriana y llevo años convirtiendo necesidades reales en sistemas que funcionan. En Henko AI diseñé e implementé prompts para LLMs que llegaron a chatbots conversacionales reales — aprendí de primera mano cómo traducir lo que un cliente necesita en algo que una IA entiende y ejecuta bien.",
     "desc2": "Dentro de la Javeriana soy monitor en tres frentes: Programación Avanzada, el Semillero de Logística y Producción, e Innovación y Emprendimiento. Ese rol me enseñó a coordinar equipos, definir alcances de software y explicar lo complejo de forma simple. Disfruto colaborar en equipos multidisciplinarios y busco siempre innovar en cada paso — porque el mejor software no es el más sofisticado, es el que resuelve algo real.",
     "cv_btn": "Descargar CV",
     "aria_img": "Foto de Santiago Castro"
   },
   "experience": {
-    "title": "Donde he aportado",
+    "title": "Mis aportes",
     "items": [
       {
-        "period": "2024 — 2025",
+        "period": "Enero 2026 — Junio 2026",
         "type": "Académico",
-        "role": "Monitor — Programación Avanzada y Estructuras de Datos",
+        "role": "Monitor — Innovación y Emprendimiento",
         "company": "Pontificia Universidad Javeriana",
-        "desc": "Acompañé a estudiantes en los cursos de Programación Avanzada y Estructuras de Datos: resolución de dudas, revisión de código y talleres prácticos en Java y C++. Aprendo más explicando que leyendo — ese rol me lo confirmó.",
-        "tags": ["Java", "POO", "C++", "Algoritmos"]
+        "desc": "Retroalimenté pitches de equipos de estudiantes con propuestas tecnológicas, aplicando marcos de Lean Startup y Design Thinking para ajustar su propuesta de valor y modelo de negocio. El foco siempre fue: ¿el problema es real y vale la pena resolverlo?",
+        "tags": [
+          "Design Thinking",
+          "Lean Startup",
+          "Pitch Feedback"
+        ]
       },
       {
         "period": "Enero 2025 — Junio 2026",
@@ -48,7 +63,12 @@
         "role": "Semillero de Logística y Producción",
         "company": "Pontificia Universidad Javeriana",
         "desc": "Lideré el diseño y desarrollo de una app de planificación orientada a optimizar procesos logísticos dentro del semillero de investigación. Coordiné el equipo, definí el alcance del producto y llevé la idea desde una necesidad detectada hasta un prototipo funcional.",
-        "tags": ["Gestión de proyectos", "Flutter", "Scrum", "R"]
+        "tags": [
+          "Gestión de proyectos",
+          "Flutter",
+          "Scrum",
+          "R"
+        ]
       },
       {
         "period": "Julio 2025 — Octubre 2025",
@@ -56,26 +76,51 @@
         "role": "Ingeniero de Prompts",
         "company": "Henko AI",
         "desc": "Diseñé e implementé prompts para modelos de lenguaje (LLMs) orientados a chatbots conversacionales para distintos clientes. Me reuní directamente con cada cliente para levantar requerimientos sobre la personalidad y comportamiento del chatbot, y traduje esas necesidades en instrucciones claras y estructuradas para los modelos — entregando sistemas funcionales a negocios en etapa de adaptación digital.",
-        "tags": ["Prompt Engineering", "LLMs", "Python", "Claude Code"]
+        "tags": [
+          "Prompt Engineering",
+          "LLMs",
+          "Python",
+          "Claude Code"
+        ]
       },
       {
-        "period": "Enero 2026 — Junio 2026",
+        "period": "2024 — 2025",
         "type": "Académico",
-        "role": "Monitor — Innovación y Emprendimiento",
+        "role": "Monitor — Programación Avanzada y Estructuras de Datos",
         "company": "Pontificia Universidad Javeriana",
-        "desc": "Retroalimenté pitches de equipos de estudiantes con propuestas tecnológicas, aplicando marcos de Lean Startup y Design Thinking para ajustar su propuesta de valor y modelo de negocio. El foco siempre fue: ¿el problema es real y vale la pena resolverlo?",
-        "tags": ["Design Thinking", "Lean Startup", "Pitch Feedback"]
+        "desc": "Acompañé a estudiantes en los cursos de Programación Avanzada y Estructuras de Datos: resolución de dudas, revisión de código y talleres prácticos en Java y C++. Aprendo más explicando que leyendo — ese rol me lo confirmó.",
+        "tags": [
+          "Java",
+          "POO",
+          "C++",
+          "Algoritmos"
+        ]
       }
     ]
   },
   "skills": {
     "label": "Stack técnico",
     "title": "Lo que traigo a la mesa",
-    "categories": ["Lenguajes", "Frontend", "Backend", "Bases de datos", "Mobile", "DevOps & Cloud", "AI & LLM", "Metodologías"]
+    "categories": [
+      "Lenguajes",
+      "Frontend",
+      "Backend",
+      "Bases de datos",
+      "Mobile",
+      "DevOps & Cloud",
+      "AI & LLM",
+      "Metodologías"
+    ]
   },
   "projects": {
     "title": "Lo que he construido",
     "items": [
+      {
+        "name": "MiMédica",
+        "desc": "App móvil para cuidadores que gestionan el tratamiento crónico de un familiar. Calcula cuándo se acaba cada medicamento y empieza a gestionarlo diez días antes, con foto de la fórmula, inicio ordenado por urgencia y seguimiento de la reposición.",
+        "learning": "Flutter con Riverpod y go_router, Supabase con seguridad por filas (RLS), notificaciones programadas en el teléfono, pruebas del cálculo de agotamiento y flujo de ramas con git flow.",
+        "aria": "Ver proyecto: MiMédica en GitHub"
+      },
       {
         "name": "LumaResort",
         "desc": "Sistema integral de gestión hotelera en Java 21 con Spring Boot. Cubre reservas online, habitaciones, clientes y empleados desde un panel de administración con dos roles de usuario, API REST y persistencia con JPA.",
@@ -127,7 +172,8 @@
       "sent": "¡Enviado!",
       "reset_btn": "Enviar mensaje"
     },
-    "aria_form": "Formulario de contacto"
+    "aria_form": "Formulario de contacto",
+    "phone_label": "Teléfono"
   },
   "footer": {
     "copy": "&copy; 2026 <a href=\"#hero\">Santiago Castro</a>. Construido con cuidado.",
@@ -136,5 +182,27 @@
     "projects": "Proyectos",
     "contact": "Contacto",
     "aria_nav": "Links del pie de página"
+  },
+  "education": {
+    "title": "Formación",
+    "certs_title": "Certificaciones",
+    "items": [
+      {
+        "period": "Enero 2023 — Actualidad",
+        "degree": "Ingeniería de Sistemas",
+        "school": "Pontificia Universidad Javeriana"
+      },
+      {
+        "period": "2011 — 2022",
+        "degree": "Bachillerato",
+        "school": "Liceo de Cervantes Norte"
+      }
+    ],
+    "certs": [
+      "IELTS B2 — Idioma inglés",
+      "Platzi — Computación en la Nube",
+      "Platzi — Introducción a AWS: Fundamentos del Cloud Computing",
+      "Reconocimiento por participación en Logística y Producción"
+    ]
   }
 }

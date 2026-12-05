@@ -1,0 +1,66 @@
+// Entrada al cargar: pantalla tinta, se escribe "SC▮", el bloque crece hasta
+// cubrir todo en ladrillo y la cortina sube para dejar ver el nombre.
+.intro { display: none; }
+
+html.has-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: $ink;
+  color: $bone;
+  cursor: pointer;
+  animation: intro-out 0.65s 1.55s $ease-in-out forwards;
+}
+
+.intro__mark {
+  display: flex;
+  align-items: flex-end;
+  font: 900 clamp(7rem, 28vw, 17rem)/0.8 $font-display;
+
+  span:not(.intro__block) {
+    opacity: 0;
+    animation: intro-type 0.01s forwards;
+    &:nth-child(1) { animation-delay: 0.3s; }
+    &:nth-child(2) { animation-delay: 0.48s; }
+  }
+}
+
+.intro__block {
+  position: relative;
+  z-index: 1;
+  width: 0.3em;
+  height: 0.56em;
+  margin-left: 0.06em;
+  background: $brick;
+  animation:
+    blink 0.28s steps(1) 0s 1,
+    intro-grow 0.6s 0.95s $ease-in-out forwards;
+}
+
+@keyframes intro-type { to { opacity: 1; } }
+@keyframes intro-grow { to { transform: scale(60); } }
+@keyframes intro-out {
+  to { transform: translateY(-101%); visibility: hidden; }
+}
+
+// ─── Letras del nombre: suben una por una al abrirse la cortina ──────────────
+@keyframes letter-up {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+html.has-intro {
+  .hero__line > span {
+    animation: letter-up 0.8s calc(1.8s + var(--i) * 45ms) $ease-out both;
+  }
+  .hero__beat--first > div {
+    animation: rise 0.7s 2.4s $ease-out both;
+  }
+}

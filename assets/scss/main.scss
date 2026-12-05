@@ -1,61 +1,7 @@
-// ─── Core ────────────────────────────────────────────────────────────────────
 @import 'variables';
-@import 'reset';
-@import 'mixins';
-@import 'typography';
-@import 'animations';
-
-// ─── Components ──────────────────────────────────────────────────────────────
-@import 'buttons';
+@import 'base';
 @import 'navbar';
-
-// ─── Sections ────────────────────────────────────────────────────────────────
+@import 'intro';
 @import 'hero';
-@import 'about';
-@import 'experience';
-@import 'skills';
-@import 'projects';
+@import 'sections';
 @import 'contact';
-@import 'footer';
-
-// ─── Globals ─────────────────────────────────────────────────────────────────
-
-// Custom cursor
-.cursor {
-  position: fixed;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: $color-primary;
-  pointer-events: none;
-  z-index: $z-cursor;
-  transform: translate(-50%, -50%);
-  transition: width 200ms $ease-out,
-              height 200ms $ease-out,
-              background-color 200ms ease,
-              opacity 200ms ease;
-
-  @media (hover: none) {
-    display: none;
-  }
-
-  &.hovering {
-    width: 38px;
-    height: 38px;
-    background: rgba($color-primary, 0.14);
-    border: 1px solid rgba($color-primary, 0.6);
-  }
-}
-
-// Scroll progress bar
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  background: $color-primary;
-  box-shadow: 0 0 8px rgba($color-primary, 0.8), 0 0 3px rgba($color-accent, 0.5);
-  z-index: $z-cursor;
-  transition: width 60ms linear;
-}

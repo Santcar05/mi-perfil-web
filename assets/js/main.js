@@ -1,244 +1,151 @@
 (function () {
   'use strict';
 
-  // ─── Custom cursor ───────────────────────────────────────────────────────────
-  function initCursor() {
-    const cursor = document.getElementById('cursor');
-    if (!cursor || window.matchMedia('(hover: none)').matches) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let curX = 0;
-    let curY = 0;
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let rafId;
+  // ─── Entrada ─────────────────────────────────────────────────────────────────
+  function initIntro() {
+    const intro = document.getElementById('intro');
+    const root = document.documentElement;
+    if (!intro || !root.classList.contains('has-intro')) return;
 
-    document.addEventListener('mousemove', e => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+    // La cortina se retira sola; un toque o una tecla la saltan
+    const skip = () => {
+      intro.remove();
+      root.classList.remove('has-intro');
+    };
+    intro.addEventListener('click', skip);
+    document.addEventListener('keydown', skip, { once: true });
+    intro.addEventListener('animationend', e => {
+      if (e.target === intro) intro.remove();
     });
+  }
 
-    function tick() {
-      curX += (mouseX - curX) * 0.11;
-      curY += (mouseY - curY) * 0.11;
-      cursor.style.left = curX + 'px';
-      cursor.style.top = curY + 'px';
-      rafId = requestAnimationFrame(tick);
+  // ─── El bloque del nombre es el origen de la cortina del inicio ──────────────
+  function initHeroCurtain() {
+    const hero = document.getElementById('hero');
+    const block = document.getElementById('hero-cursor');
+    if (!hero || !block) return;
+    const stage = hero.querySelector('.k-stage');
+
+    function measure() {
+      // offsetLeft/Top ignoran las transformaciones, así la medida no depende del scroll
+      let x = 0;
+      let y = 0;
+      for (let el = block; el && el !== stage; el = el.offsetParent) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+      }
+      hero.style.setProperty('--bl', x + 'px');
+      hero.style.setProperty('--bt', y + 'px');
+      hero.style.setProperty('--br', stage.clientWidth - x - block.offsetWidth + 'px');
+      hero.style.setProperty('--bb', stage.clientHeight - y - block.offsetHeight + 'px');
+      hero.classList.add('is-measured');
     }
-    rafId = requestAnimationFrame(tick);
 
-    const hoverTargets = document.querySelectorAll(
-      'a, button, .btn, .projects__card, .contact__social, .skill-tag, .skills__list-item, .exp-item'
-    );
-    hoverTargets.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-    });
+    measure();
+    if (document.fonts) document.fonts.ready.then(measure);
+    new ResizeObserver(measure).observe(stage);
+    new ResizeObserver(measure).observe(block.parentElement);
   }
 
-  // ─── Scroll progress bar ─────────────────────────────────────────────────────
-  function initScrollProgress() {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        bar.style.width = progress + '%';
-      },
-      { passive: true }
-    );
-  }
-
-  // ─── Navbar ──────────────────────────────────────────────────────────────────
+  // ─── Navbar, menú y progreso ─────────────────────────────────────────────────
   function initNavbar() {
-    const navbar = document.getElementById('navbar');
+    const bar = document.getElementById('scroll-progress');
     const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (!navbar) return;
+    const menu = document.getElementById('mobile-menu');
 
-    // Glass effect on scroll
-    window.addEventListener(
-      'scroll',
-      () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
-      },
-      { passive: true }
-    );
-
-    // Hamburger toggle
-    if (hamburger && mobileMenu) {
-      hamburger.addEventListener('click', () => {
-        const isOpen = hamburger.classList.toggle('open');
-        mobileMenu.classList.toggle('open', isOpen);
-        hamburger.setAttribute('aria-expanded', String(isOpen));
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-      });
-
-      document.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => {
-          hamburger.classList.remove('open');
-          mobileMenu.classList.remove('open');
-          hamburger.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-      });
-
-      // Close on Escape
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-          hamburger.click();
-        }
-      });
+    function progress() {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${range > 0 ? window.scrollY / range : 0})`;
     }
+    window.addEventListener('scroll', progress, { passive: true });
+    progress();
 
-    // Active section highlight via IntersectionObserver
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.navbar__links a');
+    function setMenu(open) {
+      hamburger.classList.toggle('open', open);
+      menu.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    hamburger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        setMenu(false);
+        hamburger.focus();
+      }
+    });
 
-    const sectionObserver = new IntersectionObserver(
+    const links = document.querySelectorAll('.navbar__links a');
+    const observer = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            navLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
-            });
-          }
+          if (!entry.isIntersecting) return;
+          links.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
         });
       },
-      { threshold: 0.45 }
+      { rootMargin: '-45% 0px -45% 0px' }
     );
-
-    sections.forEach(s => sectionObserver.observe(s));
+    document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
   }
 
-  // ─── Typing effect ───────────────────────────────────────────────────────────
+  // ─── Rol que se escribe ──────────────────────────────────────────────────────
   function initTyped() {
     const el = document.getElementById('typed-text');
     if (!el) return;
 
-    let roles = window.i18n
-      ? window.i18n.t('hero.roles')
-      : ['Desarrollador Full Stack', 'Ingeniero de Prompts', 'Dev Mobile & AI'];
+    const fallback = ['Desarrollador Full Stack', 'Ingeniero de Prompts', 'Dev Mobile & AI'];
+    // Mientras las traducciones no cargan, t() devuelve la clave y no una lista
+    const readRoles = () => {
+      const value = window.i18n && window.i18n.t('hero.roles');
+      return Array.isArray(value) ? value : fallback;
+    };
 
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    let roles = readRoles();
+    let role = 0;
+    let chars = 0;
+    let deleting = false;
     let timer;
 
     function type() {
-      const current = Array.isArray(roles) ? roles[roleIndex] : roles;
+      const current = roles[role];
+      chars += deleting ? -1 : 1;
+      el.textContent = current.slice(0, chars);
 
-      if (isDeleting) {
-        charIndex--;
-      } else {
-        charIndex++;
-      }
-
-      el.textContent = current.slice(0, charIndex);
-
-      let delay = isDeleting ? 35 + Math.random() * 25 : 75 + Math.random() * 35;
-
-      if (!isDeleting && charIndex === current.length) {
+      let delay = deleting ? 35 : 80;
+      if (!deleting && chars >= current.length) {
         delay = 2200;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % (Array.isArray(roles) ? roles.length : 1);
+        deleting = true;
+      } else if (deleting && chars <= 0) {
+        deleting = false;
+        role = (role + 1) % roles.length;
         delay = 350;
       }
-
       timer = setTimeout(type, delay);
     }
 
-    // Delay start until hero animation completes
-    timer = setTimeout(type, 750);
-
-    // Restart with new language roles on lang change
-    document.addEventListener('langchange', function () {
+    function restart(wait) {
       clearTimeout(timer);
-      roles = window.i18n ? window.i18n.t('hero.roles') : roles;
-      roleIndex = 0;
-      charIndex = 0;
-      isDeleting = false;
+      roles = readRoles();
+      role = 0;
+      chars = 0;
+      deleting = false;
+      if (reducedMotion.matches) {
+        el.textContent = roles[0];
+        return;
+      }
       el.textContent = '';
-      timer = setTimeout(type, 350);
-    });
+      timer = setTimeout(type, wait);
+    }
+
+    restart(document.documentElement.classList.contains('has-intro') ? 2400 : 400);
+    document.addEventListener('langchange', () => restart(350));
   }
 
-  // ─── Scroll-reveal animations ────────────────────────────────────────────────
-  function initScrollAnimations() {
-    const reveals = document.querySelectorAll('.reveal');
-    if (!reveals.length) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
-    );
-
-    reveals.forEach(el => observer.observe(el));
-  }
-
-  // ─── Magnetic buttons ────────────────────────────────────────────────────────
-  function initMagneticButtons() {
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    document.querySelectorAll('.btn-magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px) scale(1.03)`;
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  // ─── Project card tilt ───────────────────────────────────────────────────────
-  function initProjectCards() {
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    document.querySelectorAll('.projects__card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `translateY(-4px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-  }
-
-  // ─── Smooth scroll ───────────────────────────────────────────────────────────
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', e => {
-        const selector = anchor.getAttribute('href');
-        if (selector === '#') return;
-        const target = document.querySelector(selector);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  }
-
-  // ─── Contact form ────────────────────────────────────────────────────────────
+  // ─── Formulario de contacto ──────────────────────────────────────────────────
   function initContactForm() {
     const form = document.getElementById('contact-form');
     if (!form) return;
@@ -248,146 +155,63 @@
     const messageInput = form.querySelector('#message');
     const submitBtn = form.querySelector('#submit-btn');
     const statusEl = form.querySelector('#form-status');
+    const t = (key, fallback) => (window.i18n ? window.i18n.t(key) : fallback);
 
-    function showError(input, errorId) {
-      input.classList.add('error');
-      const err = document.getElementById(errorId);
-      if (err) err.classList.add('visible');
-    }
-
-    function clearError(input, errorId) {
-      input.classList.remove('error');
-      const err = document.getElementById(errorId);
-      if (err) err.classList.remove('visible');
+    function setError(input, show) {
+      input.classList.toggle('error', show);
+      input.setAttribute('aria-invalid', String(show));
+      document.getElementById(input.id + '-error').classList.toggle('visible', show);
     }
 
     [nameInput, emailInput, messageInput].forEach(input => {
-      if (!input) return;
-      input.addEventListener('input', () => {
-        clearError(input, input.id + '-error');
-      });
-    });
-
-    // Ripple effect on button click
-    submitBtn.addEventListener('click', (e) => {
-      const rect   = submitBtn.getBoundingClientRect();
-      const size   = Math.max(rect.width, rect.height);
-      const x      = e.clientX - rect.left - size / 2;
-      const y      = e.clientY - rect.top  - size / 2;
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
-      submitBtn.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 620);
+      input.addEventListener('input', () => setError(input, false));
     });
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      let valid = true;
 
-      if (!nameInput.value.trim()) {
-        showError(nameInput, 'name-error');
-        valid = false;
-      }
+      const checks = [
+        [nameInput, !!nameInput.value.trim()],
+        [emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())],
+        [messageInput, !!messageInput.value.trim()]
+      ];
+      checks.forEach(([input, ok]) => setError(input, !ok));
+      if (checks.some(([, ok]) => !ok)) return;
 
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
-      if (!emailOk) {
-        showError(emailInput, 'email-error');
-        valid = false;
-      }
-
-      if (!messageInput.value.trim()) {
-        showError(messageInput, 'message-error');
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      const i = window.i18n;
-
-      // Sending state
       submitBtn.disabled = true;
-      submitBtn.textContent = i ? i.t('contact.form.sending') : 'Enviando';
-      submitBtn.classList.add('btn--sending');
-      if (statusEl) statusEl.textContent = '';
+      submitBtn.textContent = t('contact.form.sending', 'Enviando');
+      statusEl.textContent = '';
 
       try {
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          body: new FormData(form),
+          body: new FormData(form)
         });
         const data = await response.json();
+        if (!data.success) throw new Error(data.message || 'Error');
 
-        if (data.success) {
-          const sentLabel  = i ? i.t('contact.form.sent')      : '¡Enviado!';
-          const resetLabel = i ? i.t('contact.form.reset_btn') : 'Enviar mensaje';
-          submitBtn.classList.remove('btn--sending');
-          submitBtn.classList.add('btn--success');
-          submitBtn.innerHTML = `
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            ${sentLabel}
-          `;
-          form.reset();
-
-          setTimeout(() => {
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('btn--success');
-            submitBtn.textContent = resetLabel;
-          }, 3000);
-        } else {
-          throw new Error(data.message || 'Error');
-        }
+        submitBtn.textContent = t('contact.form.sent', '¡Enviado!');
+        form.reset();
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t('contact.form.reset_btn', 'Enviar mensaje');
+        }, 3000);
       } catch (err) {
-        const errLabel   = i ? i.t('contact.form.reset_btn') : 'Enviar mensaje';
-        submitBtn.classList.remove('btn--sending');
         submitBtn.disabled = false;
-        submitBtn.textContent = errLabel;
-        if (statusEl) {
-          statusEl.textContent = i
-            ? (i.current() === 'es'
-                ? 'Error al enviar. Inténtalo de nuevo o escríbeme directamente.'
-                : 'Failed to send. Try again or email me directly.')
-            : 'Error al enviar.';
-          statusEl.style.color = '#f87171';
-        }
+        submitBtn.textContent = t('contact.form.reset_btn', 'Enviar mensaje');
+        statusEl.textContent =
+          window.i18n && window.i18n.current() === 'en'
+            ? 'Failed to send. Try again or email me directly.'
+            : 'Error al enviar. Inténtalo de nuevo o escríbeme directamente.';
       }
     });
   }
 
-  // ─── Footer reveal ───────────────────────────────────────────────────────────
-  function initFooterReveal() {
-    const footer = document.querySelector('.footer');
-    if (!footer) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            footer.classList.add('footer--visible');
-            observer.unobserve(footer);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(footer);
-  }
-
-  // ─── Boot ────────────────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', () => {
-    initCursor();
-    initScrollProgress();
+    initIntro();
+    initHeroCurtain();
     initNavbar();
     initTyped();
-    initScrollAnimations();
-    initMagneticButtons();
-    initProjectCards();
-    initSmoothScroll();
     initContactForm();
-    initFooterReveal();
   });
 })();
