@@ -1,0 +1,117 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: $bone;
+  color: $ink;
+  font: 400 1.0625rem/1.65 $font-body;
+  overflow-x: clip; // clip no rompe el escenario fijo del inicio
+}
+
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+::selection { background: $ink; color: $bone; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: $font-display;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+}
+
+// ─── El gesto firma: bloque cursor ───────────────────────────────────────────
+.block {
+  display: inline-block;
+  width: 0.34em;
+  height: 0.68em;
+  margin-left: 0.08em;
+  background: currentColor;
+  vertical-align: baseline;
+}
+.block--brick { background: $brick; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+// ─── Título de sección ───────────────────────────────────────────────────────
+.title {
+  font-size: clamp(3.6rem, 11vw, 10.5rem);
+  line-height: 0.96;
+  margin-bottom: clamp(32px, 5vw, 72px);
+  text-wrap: balance;
+
+  .block { background: $brick; }
+}
+
+// Entrada de los títulos: se descubren de abajo hacia arriba
+.k-on .title[data-k-in] {
+  opacity: 1;
+  transform: translateY(0.35em);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s $ease-in-out, transform 0.9s $ease-out;
+}
+.k-on .title[data-k-in].is-in {
+  transform: none;
+  clip-path: inset(-0.2em -0.2em -0.1em -0.2em);
+}
+
+// ─── Botones ─────────────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border: $rule solid currentColor;
+  border-radius: 2px;
+  font: 500 0.875rem/1 $font-mono;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+
+  &:active { transform: scale(0.97); }
+  &:disabled { cursor: progress; opacity: 0.7; }
+}
+.btn--ink {
+  background: $ink;
+  border-color: $ink;
+  color: $bone;
+  &:hover { background: transparent; color: $ink; }
+}
+.btn--brick {
+  background: $brick;
+  border-color: $brick;
+  color: $ink;
+  &:hover { background: $bone; border-color: $bone; }
+}
+.btn--line { color: $bone; &:hover { background: $bone; color: $ink; } }
+
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -80px;
+  z-index: 400;
+  background: $bone;
+  color: $ink;
+  padding: 12px 16px;
+  &:focus { top: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .k-on .title[data-k-in] { clip-path: none; transform: none; }
+}

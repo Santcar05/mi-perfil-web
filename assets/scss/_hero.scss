@@ -1,177 +1,186 @@
+// Escena de inicio. El motor publica --k-p (0..1) según el scroll:
+//   0.00–0.16  las dos líneas del nombre se separan
+//   0.16–0.50  el bloque ▮ crece hasta cubrir la pantalla en tinta
+//   0.50–1.00  frase principal y llamados a la acción
 .hero {
-  position: relative;
-  overflow: hidden;
+  background: $brick;
+  color: $ink;
+  --drift: clamp(0, calc(var(--k-p, 0) / 0.16), 1);
+  --grow: clamp(0, calc((var(--k-p, 0) - 0.16) / 0.34), 1);
 
-  // Dot-grid texture with radial fade
-  &::before {
-    content: '';
+  .k-stage { background: $brick; }
+
+  &__name {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba($color-accent, 0.07) 1px, transparent 1px);
-    background-size: 28px 28px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 80%);
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  // Blue glow + warm orb + bottom fade
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 65% 45% at 50% -5%, rgba($color-primary, 0.2) 0%, transparent 65%),
-      radial-gradient(ellipse 32% 22% at 82% 78%, rgba($color-warm, 0.08) 0%, transparent 60%),
-      linear-gradient(to bottom, transparent 65%, $color-bg 100%);
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  &__inner {
-    @include container;
-    position: relative;
-    z-index: 2;
-    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: $space-32;
+    padding: $nav-height $gutter 0;
+    font-size: min(27vw, 36svh);
+    line-height: 0.84;
+    pointer-events: none;
   }
 
-  // ── Topbar ──────────────────────────────────────────────────────────────────
-  &__topbar {
+  &__line {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: $space-10;
-    opacity: 0;
-    animation: fade-up 550ms $spring 100ms forwards;
+    align-items: baseline;
+    width: max-content;
+    overflow: hidden;
+    padding-top: 0.04em;
+
+    > span { display: inline-block; }
+    &:first-child { transform: translateX(calc(var(--drift) * 5vw)); }
+    &:last-child { transform: translateX(calc(var(--drift) * -2vw)); }
   }
 
-  &__greeting {
-    font-size: $text-sm;
-    font-weight: 400;
-    font-style: italic;
-    color: $color-warm;
-    letter-spacing: 0;
+  // Ocupa el sitio del punto final; la cortina lo mide y nace exactamente ahí
+  &__cursor {
+    width: 0.3em;
+    height: 0.66em;
+    margin-left: 0.06em;
+    background: $ink;
   }
 
-  &__available {
+  &__curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: $ink;
+    pointer-events: none;
+    visibility: hidden;
+    --shift: calc(var(--drift) * -2vw);
+    --left: calc(1 - var(--grow));
+    clip-path: inset(
+      calc(var(--bt, 0px) * var(--left))
+      calc((var(--br, 0px) - var(--shift)) * var(--left))
+      calc(var(--bb, 0px) * var(--left))
+      calc((var(--bl, 0px) + var(--shift)) * var(--left))
+    );
+  }
+  &.is-measured &__curtain { visibility: visible; }
+
+  .k-band {
+    left: $gutter;
+    right: $gutter;
+    max-width: none;
+  }
+
+  &__beat--first {
+    top: calc(#{$nav-height} + 16px);
+    bottom: 24px;
     display: flex;
-    align-items: center;
-    gap: $space-2;
-    font-size: $text-sm;
-    color: $color-text-muted;
+    pointer-events: none;
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: $color-success;
-      flex-shrink: 0;
-      animation: pulse-status 2s ease-in-out infinite;
+    > div {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
     }
   }
 
-  // ── Name (editorial anchor) ──────────────────────────────────────────────────
-  &__name {
-    font-family: $font-display;
-    font-size: clamp(4.5rem, 16vw, 11rem);
-    font-weight: 800;
-    line-height: 0.88;
-    letter-spacing: -0.04em;
-    color: $color-text;
-    text-shadow: 0 2px 60px rgba($color-accent, 0.15);
-    margin-bottom: $space-8;
-    opacity: 0;
-    animation: fade-up 700ms $spring 240ms forwards;
-  }
-
-  // ── Divider with typed role + scroll indicator ───────────────────────────────
-  &__divider {
+  &__top, &__bottom {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid $color-border;
-    padding: $space-6 0;
-    margin-bottom: $space-10;
-    opacity: 0;
-    animation: fade-up 600ms $spring 400ms forwards;
-  }
-
-  &__role-wrap {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    font-size: $text-lg;
-    font-weight: 500;
-    color: $color-accent;
-    min-height: 1.5em;
-  }
-
-  .typed-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    background: $color-accent;
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    animation: blink 1s step-end infinite;
-  }
-
-  // ── Scroll indicator ──────────────────────────────────────────────────────────
-  &__scroll {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: $space-2;
-    font-size: $text-xs;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: $color-text-muted;
-    flex-shrink: 0;
-
-    .scroll-line {
-      width: 1px;
-      height: 28px;
-      background: linear-gradient(to bottom, rgba($color-accent, 0.6), transparent);
-      animation: float 2.2s ease-in-out infinite;
-    }
-  }
-
-  // ── Footer: subtitle + CTAs ──────────────────────────────────────────────────
-  &__footer {
-    display: flex;
-    flex-direction: column;
-    gap: $space-8;
-    opacity: 0;
-    animation: fade-up 600ms $spring 540ms forwards;
-
-    @include respond-to('md') {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: $space-16;
-    }
-  }
-
-  &__subtitle {
-    font-size: $text-lg;
-    line-height: 1.65;
-    color: $color-text-muted;
-    max-width: 44ch;
-    text-wrap: pretty;
-  }
-
-  &__actions {
-    display: flex;
-    gap: $space-3;
     flex-wrap: wrap;
-    flex-shrink: 0;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font: 500 clamp(1.2rem, 2.2vw, 1.7rem)/1.3 $font-mono;
+  }
+  &__status::before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.9em;
+    margin-right: 0.5em;
+    background: $ink;
+    vertical-align: -0.1em;
+    animation: blink 1s steps(1) infinite;
+  }
+  &__role .block { animation: blink 0.9s steps(1) infinite; }
 
-    @include respond-to('md') {
-      justify-content: flex-end;
+  &__beat--statement, &__beat--end {
+    top: $nav-height;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__statement {
+    font-size: min(14vw, 23svh);
+    line-height: 0.95;
+    transform: translateY(calc((1 - var(--k, 1)) * 0.5em)) scale(calc(0.88 + var(--k, 1) * 0.12));
+    transform-origin: left center;
+  }
+
+  &__beat--end {
+    align-items: flex-start;
+    gap: 32px;
+
+    p { max-width: 26em; font-size: clamp(1.15rem, 2.4vw, 2rem); line-height: 1.4; }
+  }
+
+  &__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+}
+
+// Con movimiento, los dos últimos tiempos viven sobre la cortina tinta
+.hero:not(.k-static) {
+  .hero__beat--statement, .hero__beat--end { color: $bone; }
+  .hero__statement .block { background: $brick; }
+}
+
+// ─── Celular: coreografía propia, la primera línea sube en vez de abrirse ────
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px) {
+  .hero {
+    &__name { font-size: min(24vw, 24svh); }
+    &__line:first-child { transform: translateY(calc(var(--drift) * -0.12em)); }
+    &__line:last-child { transform: none; }
+    &__curtain { --shift: 0px; }
+    &__statement { font-size: min(15vw, 13svh); }
+  }
+}
+
+// ─── Estático: movimiento reducido ───────────────────────────────────────────
+.hero.k-static {
+  .k-stage { padding-top: calc(#{$nav-height} + 32px); gap: 48px; justify-content: flex-start; }
+  .hero__name { position: static; padding: 0; }
+  .hero__beat--first { order: -1; }
+  .hero__line, .hero__statement { transform: none; }
+  .hero__curtain { display: none; }
+  .k-band { position: static; }
+  .hero__beat--first > div { gap: 12px; }
+  .btn--line, .btn--brick { background: $ink; border-color: $ink; color: $bone; }
+}
+
+// ─── Cinta de especialidades ─────────────────────────────────────────────────
+.ticker {
+  display: flex;
+  overflow: hidden;
+  border-bottom: $rule solid $ink;
+  padding: 18px 0;
+
+  &__track {
+    display: flex;
+    flex-shrink: 0;
+    animation: ticker 28s linear infinite;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font: 900 clamp(2.2rem, 6vw, 4.6rem)/1 $font-display;
+    text-transform: uppercase;
+
+    &::after {
+      content: '';
+      width: 0.34em;
+      height: 0.68em;
+      margin: 0 0.5em;
+      background: $brick;
     }
   }
 }
+@keyframes ticker { to { transform: translateX(-100%); } }

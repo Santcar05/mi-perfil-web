@@ -1,196 +1,98 @@
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: $z-navbar;
-  padding: $space-5 0;
-  transition: padding 300ms $ease-out,
-              background-color 300ms $ease-out,
-              backdrop-filter 300ms $ease-out,
-              border-color 300ms $ease-out;
-
-  &.scrolled {
-    @include glass;
-    padding: $space-3 0;
-  }
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: $nav-height;
+  background: $ink;
+  color: $bone;
 
   &__inner {
-    @include container;
-    @include flex-between;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+    padding: 0 $gutter;
   }
 
   &__logo {
-    font-family: $font-display;
-    font-size: $text-xl;
-    font-weight: 800;
-    color: $color-accent;
-    text-shadow: 0 0 24px rgba($color-accent, 0.4);
-    letter-spacing: -0.04em;
-    transition: text-shadow 250ms ease;
-
-    &:hover {
-      text-shadow: 0 0 32px rgba($color-accent, 0.65);
-    }
+    margin-right: auto;
+    font: 900 2rem/1 $font-display;
+    .block { background: $brick; }
   }
 
   &__links {
     display: none;
-    gap: $space-8;
-
-    @include respond-to('md') {
-      display: flex;
-    }
+    gap: 28px;
+    font: 400 0.8125rem $font-mono;
+    text-transform: uppercase;
 
     a {
-      font-size: $text-sm;
-      font-weight: 500;
-      color: $color-text-muted;
-      position: relative;
-      transition: color 150ms ease;
-
-      &::after {
-        content: '';
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: $color-primary;
-        border-radius: $radius-full;
-        transition: width 200ms $ease-out;
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        &:hover {
-          color: $color-text;
-
-          &::after {
-            width: 100%;
-          }
-        }
-      }
-
-      &.active {
-        color: $color-text;
-
-        &::after {
-          width: 100%;
-          background: $color-warm;
-        }
-      }
+      padding: 8px 0;
+      border-bottom: $rule solid transparent;
+      &:hover, &.active { border-color: $brick; }
     }
+
+    @media (min-width: $bp-lg) { display: flex; }
   }
 
-  &__cta {
-    display: none;
-
-    @include respond-to('md') {
-      display: inline-flex;
-    }
+  &__progress {
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 4px;
+    background: $brick;
+    transform: scaleX(0);
+    transform-origin: left;
   }
 
   &__hamburger {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 24px;
-    padding: $space-2;
-    cursor: pointer;
-    background: transparent;
-    border: none;
+    display: grid;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    place-content: center;
 
-    @include respond-to('md') {
-      display: none;
-    }
+    span { display: block; width: 26px; height: 3px; background: $bone; transition: transform 0.25s $ease-out; }
+    &.open span:first-child { transform: translateY(4.5px) rotate(45deg); }
+    &.open span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
 
-    span {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: $color-text;
-      border-radius: $radius-full;
-      transition: transform 250ms $ease-out,
-                  opacity 200ms ease;
-    }
-
-    &.open {
-      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-      span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    }
+    @media (min-width: $bp-lg) { display: none; }
   }
 
   &__mobile {
     position: fixed;
-    inset: 0;
-    background: rgba($color-bg, 0.97);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    z-index: $z-overlay;
-    @include flex-center;
+    inset: $nav-height 0 0 0;
+    z-index: 99;
+    display: flex;
     flex-direction: column;
-    gap: $space-8;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 250ms $ease-out;
+    justify-content: center;
+    padding: 24px $gutter;
+    background: $brick;
+    color: $ink;
+    overflow-y: auto;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.5s $ease-in-out, visibility 0s 0.5s;
 
-    &.open {
-      opacity: 1;
-      pointer-events: all;
+    a {
+      font: 900 clamp(2.8rem, 13vw, 5rem)/1.02 $font-display;
+      text-transform: uppercase;
     }
 
-    a:not(.btn) {
-      font-family: $font-display;
-      font-size: clamp(#{$text-2xl}, 6vw, #{$text-3xl});
-      font-weight: 700;
-      color: $color-text-muted;
-      transition: color 150ms ease;
-
-      &:hover {
-        color: $color-text;
-      }
-    }
+    &.open { visibility: visible; clip-path: inset(0); transition: clip-path 0.5s $ease-in-out; }
+    @media (min-width: $bp-lg) { display: none; }
   }
 }
 
-// ── Language switcher button ──────────────────────────────────────────────────
-
 .lang-switcher {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 5px 10px;
-  border: 1px solid rgba($color-accent, 0.18);
-  border-radius: $radius-full;
-  background: transparent;
-  font-family: $font-body;
-  font-size: $text-xs;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: $color-text-muted;
-  cursor: pointer;
-  transition: border-color 150ms ease,
-              color 150ms ease,
-              background-color 150ms ease;
+  gap: 6px;
+  min-height: 44px;
+  font: 400 0.8125rem $font-mono;
+  color: $bone;
 
-  &__sep {
-    opacity: 0.25;
-  }
-
-  [data-lang-active] {
-    color: $color-text;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      border-color: rgba($color-accent, 0.45);
-      background-color: rgba($color-accent, 0.05);
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid $color-primary;
-    outline-offset: 3px;
-  }
+  [data-lang-active] { background: $bone; color: $ink; padding: 2px 6px; }
+  [data-lang-next] { color: $smoke-on-ink; }
 }
