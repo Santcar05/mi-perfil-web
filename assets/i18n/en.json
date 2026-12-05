@@ -14,7 +14,11 @@
   "hero": {
     "greeting": "Hi, I'm",
     "available": "Available for projects",
-    "roles": ["Full Stack Developer", "Prompt Engineer", "Mobile & AI Dev"],
+    "roles": [
+      "Full Stack Developer",
+      "Prompt Engineer",
+      "Mobile & AI Dev"
+    ],
     "subtitle": "Systems Engineering student at Pontificia Universidad Javeriana, driven by innovation and technology to solve real problems. From LLMs at Henko AI to mobile apps with Flutter — I build with analysis, creativity, and commitment.",
     "cta_projects": "See my projects",
     "cta_talk": "Let's talk",
@@ -25,22 +29,33 @@
   "about": {
     "headline": "Innovation<br />that becomes<br />real code",
     "available_badge": "Available",
-    "tags": ["Full Stack", "Prompt Engineering", "AI / LLM", "Technical Leadership", "Design Thinking", "English B2"],
+    "tags": [
+      "Full Stack",
+      "Prompt Engineering",
+      "AI / LLM",
+      "Technical Leadership",
+      "Design Thinking",
+      "English B2"
+    ],
     "desc1": "I'm a Systems Engineering student at Pontificia Universidad Javeriana, and I've spent years turning real needs into systems that work. At Henko AI I designed and implemented prompts for LLMs that powered real conversational chatbots — I learned firsthand how to translate what a client needs into something an AI understands and executes well.",
     "desc2": "Within Javeriana I serve as a teaching assistant on three fronts: Advanced Programming, the Logistics & Production Research Group, and Innovation & Entrepreneurship. That role taught me to coordinate teams, define software scope, and explain complex things simply. I enjoy collaborating in multidisciplinary teams and always look to innovate at every step — because the best software isn't the most sophisticated, it's the one that solves something real.",
     "cv_btn": "Download CV",
     "aria_img": "Photo of Santiago Castro"
   },
   "experience": {
-    "title": "Where I've contributed",
+    "title": "My contributions",
     "items": [
       {
-        "period": "2024 — 2025",
+        "period": "January 2026 — June 2026",
         "type": "Academic",
-        "role": "TA — Advanced Programming & Data Structures",
+        "role": "TA — Innovation & Entrepreneurship",
         "company": "Pontificia Universidad Javeriana",
-        "desc": "I supported students in Advanced Programming and Data Structures courses: answering questions, reviewing code, and running practical workshops in Java and C++. I learn more by explaining than by reading — that role confirmed it.",
-        "tags": ["Java", "OOP", "C++", "Algorithms"]
+        "desc": "I gave feedback on pitches from student teams with technology-based proposals, applying Lean Startup and Design Thinking frameworks to refine their value proposition and business model. The focus was always: is this problem real and worth solving?",
+        "tags": [
+          "Design Thinking",
+          "Lean Startup",
+          "Pitch Feedback"
+        ]
       },
       {
         "period": "January 2025 — June 2026",
@@ -48,7 +63,12 @@
         "role": "Logistics & Production Research Group",
         "company": "Pontificia Universidad Javeriana",
         "desc": "I led the design and development of a planning app aimed at optimizing logistics processes within the research group. I coordinated the team, defined the product scope, and took the idea from a detected need to a functional prototype.",
-        "tags": ["Project Management", "Flutter", "Scrum", "R"]
+        "tags": [
+          "Project Management",
+          "Flutter",
+          "Scrum",
+          "R"
+        ]
       },
       {
         "period": "July 2025 — October 2025",
@@ -56,22 +76,41 @@
         "role": "Prompt Engineer",
         "company": "Henko AI",
         "desc": "I designed and implemented prompts for language models (LLMs) powering conversational chatbots for various clients. I met directly with each client to gather requirements around the chatbot's personality and behavior, then translated those needs into clear, structured instructions for the models — delivering functional systems to businesses in early stages of digital adoption.",
-        "tags": ["Prompt Engineering", "LLMs", "Python", "Claude Code"]
+        "tags": [
+          "Prompt Engineering",
+          "LLMs",
+          "Python",
+          "Claude Code"
+        ]
       },
       {
-        "period": "January 2026 — June 2026",
+        "period": "2024 — 2025",
         "type": "Academic",
-        "role": "TA — Innovation & Entrepreneurship",
+        "role": "TA — Advanced Programming & Data Structures",
         "company": "Pontificia Universidad Javeriana",
-        "desc": "I gave feedback on pitches from student teams with technology-based proposals, applying Lean Startup and Design Thinking frameworks to refine their value proposition and business model. The focus was always: is this problem real and worth solving?",
-        "tags": ["Design Thinking", "Lean Startup", "Pitch Feedback"]
+        "desc": "I supported students in Advanced Programming and Data Structures courses: answering questions, reviewing code, and running practical workshops in Java and C++. I learn more by explaining than by reading — that role confirmed it.",
+        "tags": [
+          "Java",
+          "OOP",
+          "C++",
+          "Algorithms"
+        ]
       }
     ]
   },
   "skills": {
     "label": "Tech stack",
     "title": "What I bring to the table",
-    "categories": ["Languages", "Frontend", "Backend", "Databases", "Mobile", "DevOps & Cloud", "AI & LLM", "Methodologies"]
+    "categories": [
+      "Languages",
+      "Frontend",
+      "Backend",
+      "Databases",
+      "Mobile",
+      "DevOps & Cloud",
+      "AI & LLM",
+      "Methodologies"
+    ]
   },
   "projects": {
     "title": "What I've built",

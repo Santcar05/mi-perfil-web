@@ -14,7 +14,11 @@
   "hero": {
     "greeting": "Hola, soy",
     "available": "Disponible para proyectos",
-    "roles": ["Desarrollador Full Stack", "Ingeniero de Prompts", "Dev Mobile & AI"],
+    "roles": [
+      "Desarrollador Full Stack",
+      "Ingeniero de Prompts",
+      "Dev Mobile & AI"
+    ],
     "subtitle": "Ingeniero de Sistemas en formación en la Javeriana, impulsado por la innovación y la tecnología para resolver problemas reales. De LLMs en Henko AI a apps móviles con Flutter — construyo con análisis, creatividad y compromiso.",
     "cta_projects": "Ver mis proyectos",
     "cta_talk": "Hablemos",
@@ -42,12 +46,16 @@
     "title": "Mis aportes",
     "items": [
       {
-        "period": "2024 — 2025",
+        "period": "Enero 2026 — Junio 2026",
         "type": "Académico",
-        "role": "Monitor — Programación Avanzada y Estructuras de Datos",
+        "role": "Monitor — Innovación y Emprendimiento",
         "company": "Pontificia Universidad Javeriana",
-        "desc": "Acompañé a estudiantes en los cursos de Programación Avanzada y Estructuras de Datos: resolución de dudas, revisión de código y talleres prácticos en Java y C++. Aprendo más explicando que leyendo — ese rol me lo confirmó.",
-        "tags": ["Java", "POO", "C++", "Algoritmos"]
+        "desc": "Retroalimenté pitches de equipos de estudiantes con propuestas tecnológicas, aplicando marcos de Lean Startup y Design Thinking para ajustar su propuesta de valor y modelo de negocio. El foco siempre fue: ¿el problema es real y vale la pena resolverlo?",
+        "tags": [
+          "Design Thinking",
+          "Lean Startup",
+          "Pitch Feedback"
+        ]
       },
       {
         "period": "Enero 2025 — Junio 2026",
@@ -55,7 +63,12 @@
         "role": "Semillero de Logística y Producción",
         "company": "Pontificia Universidad Javeriana",
         "desc": "Lideré el diseño y desarrollo de una app de planificación orientada a optimizar procesos logísticos dentro del semillero de investigación. Coordiné el equipo, definí el alcance del producto y llevé la idea desde una necesidad detectada hasta un prototipo funcional.",
-        "tags": ["Gestión de proyectos", "Flutter", "Scrum", "R"]
+        "tags": [
+          "Gestión de proyectos",
+          "Flutter",
+          "Scrum",
+          "R"
+        ]
       },
       {
         "period": "Julio 2025 — Octubre 2025",
@@ -63,15 +76,25 @@
         "role": "Ingeniero de Prompts",
         "company": "Henko AI",
         "desc": "Diseñé e implementé prompts para modelos de lenguaje (LLMs) orientados a chatbots conversacionales para distintos clientes. Me reuní directamente con cada cliente para levantar requerimientos sobre la personalidad y comportamiento del chatbot, y traduje esas necesidades en instrucciones claras y estructuradas para los modelos — entregando sistemas funcionales a negocios en etapa de adaptación digital.",
-        "tags": ["Prompt Engineering", "LLMs", "Python", "Claude Code"]
+        "tags": [
+          "Prompt Engineering",
+          "LLMs",
+          "Python",
+          "Claude Code"
+        ]
       },
       {
-        "period": "Enero 2026 — Junio 2026",
+        "period": "2024 — 2025",
         "type": "Académico",
-        "role": "Monitor — Innovación y Emprendimiento",
+        "role": "Monitor — Programación Avanzada y Estructuras de Datos",
         "company": "Pontificia Universidad Javeriana",
-        "desc": "Retroalimenté pitches de equipos de estudiantes con propuestas tecnológicas, aplicando marcos de Lean Startup y Design Thinking para ajustar su propuesta de valor y modelo de negocio. El foco siempre fue: ¿el problema es real y vale la pena resolverlo?",
-        "tags": ["Design Thinking", "Lean Startup", "Pitch Feedback"]
+        "desc": "Acompañé a estudiantes en los cursos de Programación Avanzada y Estructuras de Datos: resolución de dudas, revisión de código y talleres prácticos en Java y C++. Aprendo más explicando que leyendo — ese rol me lo confirmó.",
+        "tags": [
+          "Java",
+          "POO",
+          "C++",
+          "Algoritmos"
+        ]
       }
     ]
   },
