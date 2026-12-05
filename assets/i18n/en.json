@@ -181,5 +181,27 @@
     "projects": "Projects",
     "contact": "Contact",
     "aria_nav": "Footer navigation links"
+  },
+  "education": {
+    "title": "Education",
+    "certs_title": "Certifications",
+    "items": [
+      {
+        "period": "January 2023 — Present",
+        "degree": "Systems Engineering",
+        "school": "Pontificia Universidad Javeriana"
+      },
+      {
+        "period": "2011 — 2022",
+        "degree": "High School Diploma",
+        "school": "Liceo de Cervantes Norte"
+      }
+    ],
+    "certs": [
+      "IELTS B2 — English language",
+      "Platzi — Cloud Computing",
+      "Platzi — Introduction to AWS: Cloud Computing Fundamentals",
+      "Recognition for participation in Logistics & Production"
+    ]
   }
 }

@@ -72,6 +72,19 @@ section[id] { scroll-margin-top: $nav-height; }
   &__tags li { border: 1px solid $ink; padding: 4px 10px; font: 400 0.75rem $font-mono; }
 }
 
+// ─── Formación ───────────────────────────────────────────────────────────────
+.education { padding-top: 0; }
+
+.certs li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 10px 0;
+  font: 400 0.9375rem $font-mono;
+
+  &::before { content: ''; flex: none; width: 0.5em; height: 0.9em; background: $brick; }
+}
+
 // ─── Habilidades ─────────────────────────────────────────────────────────────
 .skills {
   background: $ink;

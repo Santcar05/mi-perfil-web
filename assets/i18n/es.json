@@ -181,5 +181,27 @@
     "projects": "Proyectos",
     "contact": "Contacto",
     "aria_nav": "Links del pie de página"
+  },
+  "education": {
+    "title": "Formación",
+    "certs_title": "Certificaciones",
+    "items": [
+      {
+        "period": "Enero 2023 — Actualidad",
+        "degree": "Ingeniería de Sistemas",
+        "school": "Pontificia Universidad Javeriana"
+      },
+      {
+        "period": "2011 — 2022",
+        "degree": "Bachillerato",
+        "school": "Liceo de Cervantes Norte"
+      }
+    ],
+    "certs": [
+      "IELTS B2 — Idioma inglés",
+      "Platzi — Computación en la Nube",
+      "Platzi — Introducción a AWS: Fundamentos del Cloud Computing",
+      "Reconocimiento por participación en Logística y Producción"
+    ]
   }
 }
