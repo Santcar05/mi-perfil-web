@@ -172,7 +172,8 @@
       "sent": "Sent!",
       "reset_btn": "Send message"
     },
-    "aria_form": "Contact form"
+    "aria_form": "Contact form",
+    "phone_label": "Phone"
   },
   "footer": {
     "copy": "&copy; 2026 <a href=\"#hero\">Santiago Castro</a>. Built with care.",
