@@ -3,11 +3,13 @@
 
   const SUPPORTED = ['es', 'en'];
 
+  // Español por defecto. Solo se recuerda el idioma que la persona elige con el botón;
+  // la clave antigua 'lang' guardaba el idioma del navegador, por eso ya no se lee.
+  const STORAGE_KEY = 'lang-elegido';
+
   function detectLang() {
-    const stored = localStorage.getItem('lang');
-    if (stored && SUPPORTED.includes(stored)) return stored;
-    const browser = (navigator.language || 'es').split('-')[0];
-    return SUPPORTED.includes(browser) ? browser : 'es';
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return SUPPORTED.includes(stored) ? stored : 'es';
   }
 
   let strings = {};
@@ -57,7 +59,7 @@
       if (nextEl)   nextEl.textContent   = next.toUpperCase();
       btn.setAttribute(
         'aria-label',
-        currentLang === 'es' ? 'Switch to English' : 'Cambiar a Español'
+        currentLang === 'es' ? 'ES EN, switch to English' : 'EN ES, cambiar a español'
       );
     }
 
@@ -70,7 +72,6 @@
       var res = await fetch('assets/i18n/' + lang + '.json');
       strings     = await res.json();
       currentLang = lang;
-      localStorage.setItem('lang', lang);
       applyTranslations();
     } catch (e) {
       console.warn('[i18n] Failed to load', lang, e);
@@ -78,7 +79,9 @@
   }
 
   function toggle() {
-    loadLang(currentLang === 'es' ? 'en' : 'es');
+    const next = currentLang === 'es' ? 'en' : 'es';
+    localStorage.setItem(STORAGE_KEY, next);
+    loadLang(next);
   }
 
   window.i18n = { t: t, toggle: toggle, current: function () { return currentLang; } };
