@@ -5,23 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Santiago Castro Garzón — Ingeniero de Sistemas en formación en la Javeriana. Experiencia en IA conversacional (Henko AI), desarrollo full stack con Spring Boot y Angular, apps móviles con Flutter y Kotlin, y monitoría académica en Bogotá."
+      content="Santiago Castro Garzón, ingeniero de sistemas en formación en la Javeriana, Bogotá. Full stack con Spring Boot y Angular, apps móviles e IA conversacional."
     />
     <meta name="theme-color" content="#121212" />
     <title>Santiago Castro | Desarrollador Full Stack</title>
 
     <link rel="icon" href="/assets/images/icono.png" type="image/png" />
-    <link rel="canonical" href="https://mi-perfil-web.vercel.app" />
+    <link rel="canonical" href="https://santiago-castro-garzon.vercel.app/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Santiago Castro Garzón",
+        "url": "https://santiago-castro-garzon.vercel.app/",
+        "image": "https://santiago-castro-garzon.vercel.app/assets/images/profile.jpg",
+        "sameAs": [
+          "https://github.com/Santcar05",
+          "https://www.linkedin.com/in/santiago-castro-garzón-157695355/"
+        ]
+      }
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mi-perfil-web.vercel.app" />
+    <meta property="og:url" content="https://santiago-castro-garzon.vercel.app/" />
     <meta property="og:title" content="Santiago Castro | Desarrollador Full Stack" />
     <meta
       property="og:description"
       content="Ingeniero de Sistemas en formación en la Javeriana. Full Stack con Spring Boot y Angular, apps móviles con Kotlin y Flutter, IA conversacional con Henko AI."
     />
-    <meta property="og:image" content="https://mi-perfil-web.vercel.app/assets/images/og.jpg" />
+    <meta property="og:image" content="https://santiago-castro-garzon.vercel.app/assets/images/og.jpg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,7 +44,7 @@
       name="twitter:description"
       content="Ingeniero de Sistemas en formación en la Javeriana. Full Stack, Mobile e IA."
     />
-    <meta name="twitter:image" content="https://mi-perfil-web.vercel.app/assets/images/og.jpg" />
+    <meta name="twitter:image" content="https://santiago-castro-garzon.vercel.app/assets/images/og.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +80,7 @@
         <a
           href="#hero"
           class="navbar__logo"
-          aria-label="Ir al inicio"
+          aria-label="SC, ir al inicio"
           data-i18n-aria="nav.aria_logo"
         >
           SC
@@ -85,7 +99,7 @@
           id="lang-switcher"
           class="lang-switcher"
           type="button"
-          aria-label="Switch to English"
+          aria-label="ES EN, switch to English"
         >
           <span data-lang-active>ES</span>
           <span data-lang-next>EN</span>
@@ -229,10 +243,12 @@
         <div class="about__grid">
           <figure class="about__photo" data-k-in>
             <img
-              src="assets/images/profile.jpg"
+              src="assets/images/profile.webp"
               alt="Foto de Santiago Castro"
               width="800"
               height="800"
+              loading="lazy"
+              decoding="async"
             />
             <figcaption class="about__badge" data-i18n="about.available_badge">
               Disponible
@@ -242,7 +258,7 @@
             <p data-i18n="about.desc1">
               Soy estudiante de Ingeniería de Sistemas en la Pontificia Universidad Javeriana y
               llevo años convirtiendo necesidades reales en sistemas que funcionan. En Henko AI
-              diseñé e implementé sistemas para LLMs que llegaron a chatbots conversacionales reales
+              diseñé e implementé prompts para LLMs que llegaron a chatbots conversacionales reales
               — aprendí de primera mano cómo traducir lo que un cliente necesita en algo que una IA
               entiende y ejecuta bien.
             </p>
@@ -333,7 +349,7 @@
             <span class="exp__type" data-i18n="experience.items.2.type">Remoto · Empresa</span>
           </div>
           <div>
-            <h3 data-i18n="experience.items.2.role">Consultor de Soluciones</h3>
+            <h3 data-i18n="experience.items.2.role">Consultor de soluciones</h3>
             <p class="exp__company" data-i18n="experience.items.2.company">Henko AI</p>
             <p class="exp__desc" data-i18n="experience.items.2.desc">
               Diseñé e implementé sistemas para modelos de lenguaje (LLMs) orientados a chatbots
@@ -522,8 +538,6 @@
           href="https://github.com/Santcar05/Mimedica"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver proyecto: MiMédica en GitHub"
-          data-i18n-aria="projects.items.0.aria"
         >
           <h3 data-i18n="projects.items.0.name">MiMédica</h3>
           <div>
@@ -552,8 +566,6 @@
           href="https://github.com/Santcar05/lumaResort"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver proyecto: LumaResort en GitHub"
-          data-i18n-aria="projects.items.1.aria"
         >
           <h3 data-i18n="projects.items.1.name">LumaResort</h3>
           <div>
@@ -581,8 +593,6 @@
           href="https://github.com/Santcar05/SoundLink"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver proyecto: SoundLink en GitHub"
-          data-i18n-aria="projects.items.2.aria"
         >
           <h3 data-i18n="projects.items.2.name">SoundLink</h3>
           <div>
@@ -610,8 +620,6 @@
           href="https://github.com/Santcar05/PROYECTO_DISTRIBUIDOS"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver proyecto: Sistema de Préstamos Distribuido en GitHub"
-          data-i18n-aria="projects.items.3.aria"
         >
           <h3 data-i18n="projects.items.3.name">Sistema de Préstamos Distribuido</h3>
           <div>
@@ -638,8 +646,6 @@
           href="https://github.com/Santcar05/CodeQuestSolution"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver proyecto: CodeQuest en GitHub"
-          data-i18n-aria="projects.items.4.aria"
         >
           <h3 data-i18n="projects.items.4.name">CodeQuest</h3>
           <div>
@@ -667,8 +673,6 @@
           href="https://github.com/Santcar05/Sabor_Mayor"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver proyecto: Sabor Mayor en GitHub"
-          data-i18n-aria="projects.items.5.aria"
         >
           <h3 data-i18n="projects.items.5.name">Sabor Mayor</h3>
           <div>

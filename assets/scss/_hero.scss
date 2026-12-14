@@ -67,6 +67,9 @@
   }
 
   &__beat--first {
+    // Visible desde el primer pintado: sin esto queda oculto hasta que corre scene.js (LCP lento)
+    opacity: 1;
+    visibility: visible;
     top: calc(#{$nav-height} + 16px);
     bottom: 24px;
     display: flex;
